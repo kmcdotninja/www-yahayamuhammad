@@ -39,7 +39,7 @@ const PAGES = {
   },
 }
 PAGES['/lab'] = {
-  hello: { say: 'Welcome to the Lab, where he tinkers with games, kids’ apps and more!', face: 'excited' },
+  hello: { say: 'Welcome to the Lab! This is where my boss tinkers with all kinds of stuff.', face: 'excited' },
   spots: [],
 }
 PAGES['/about-timeline'] = PAGES['/about']
