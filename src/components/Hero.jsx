@@ -15,13 +15,13 @@ import { KikoLink, BayanLink } from './BioLinks.jsx'
 const PHONE_LINES = [
   'A product',
   'designer who',
-  'builds and',
+  'ships and',
   'makes things',
   'with fun',
 ]
 const TABLET_LINES = [
   'A product designer',
-  'who builds and makes',
+  'who ships and makes',
   'things with fun',
 ]
 

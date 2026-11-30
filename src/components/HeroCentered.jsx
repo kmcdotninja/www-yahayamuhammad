@@ -12,11 +12,11 @@ import { KikoLink, BayanLink } from './BioLinks.jsx'
 //
 // The ceiling that matters is 901px, the narrowest width this desktop hero
 // renders at (below that the app swaps to <Hero>): the longest line here,
-// "who builds and makes", measures ~940px against a ~1354px rail at 1440 and
+// "who ships and makes", measures under ~940px against a ~1354px rail at 1440 and
 // still clears it at 901. Keep new lines at or under about twenty characters.
 const HEADLINE_LINES = [
   'A product designer',
-  'who builds and makes',
+  'who ships and makes',
   'things with fun',
 ]
 
