@@ -1,6 +1,6 @@
 /* The guide in the bottom-right corner: a big transparent stage (so moves that travel, flip and land have room) that
    lets clicks through to the page, and a hit area over the figure */
-.pf-guide{position:fixed;right:-85px;bottom:-94px;z-index:60;width:340px;height:380px;pointer-events:none}
+.pf-guide{position:fixed;right:-85px;bottom:-94px;z-index:102;width:340px;height:380px;pointer-events:none}
 .pf-guide-stage{position:absolute;inset:0;display:block}
 .pf-guide-stage .buddy{position:absolute;inset:0;display:block;--b3d-zoom:2.2}
 .pf-guide .bfig{position:absolute;inset:0}
