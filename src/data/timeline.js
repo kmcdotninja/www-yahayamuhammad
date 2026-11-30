@@ -55,7 +55,7 @@
 // ---------------------------------------------------------------------------
 
 export const HEADLINE =
-  'Product Designer\nbuilding digital products\n and shaping experiences'
+  'I design and build\ntechnology that makes\nlife more human'
 
 export const LEDE =
   'I’ve designed products across education, healthcare, fintech, retail, and enterprise, taking ideas from research to production. Education is the thread I keep coming back to, from YodaBox’s learning products for kids to the learning app I design today. I also lead and mentor designers at [Friends of Figma Kano](https://friends.figma.com/kano/).'
