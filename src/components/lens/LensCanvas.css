@@ -27,3 +27,11 @@
 .lens__tile > img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .lens__tile .ptile { height: 100%; aspect-ratio: auto; }
 .lens__tile .ptile.ttile.ttile > .ttile__pad.ttile__pad { transform: translate(-50%, -50%) scale(0.96); }
+
+/* While a clip is open the canvas dims everything but it (lensCanvas.js); the nav dims with it and the guide steps
+   aside, so the open clip is the one bright thing on screen. */
+.intro__top { transition: padding 0.6s cubic-bezier(0.4, 0, 0.2, 1), filter 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+html.lab-open .intro__top { filter: brightness(0.5); }
+.pf-guide { transition: opacity 0.4s ease; }
+html.lab-open .pf-guide { opacity: 0; pointer-events: none; }
+

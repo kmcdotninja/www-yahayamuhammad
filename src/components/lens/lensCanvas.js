@@ -123,7 +123,7 @@ void main() {
       if (m.x >= 0.0 && m.x <= 1.0 && m.y >= 0.0 && m.y <= 1.0) col = c;
     } else col = texture(uTex, cover(uv, ba, uAspect)).rgb;
   }
-  col = mix(col, uShade, 0.72 * uDim);
+  col = mix(col, uShade, 0.5 * uDim);
   vec2 lb = uv * bx; // the rounded corners measured in the card's current shape, so they stay round
   float a = edge(box(lb - bx * 0.5, bx * 0.5, 10.0 + 4.0 * uMorph)) * uAlpha;
   o = vec4(col * a, a);
@@ -391,7 +391,7 @@ export function createLensCanvas(root, { base = '/playground/canvas/', topInset 
     }
 
     let cw = 0, ch = 0
-    const shade = rgb('#141518')
+    const shade = rgb('#000000')
     let bg = rgb('#0a0a0a')
     const readBg = () => {
       const c = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
@@ -421,7 +421,7 @@ export function createLensCanvas(root, { base = '/playground/canvas/', topInset 
         dim = Math.min(1, Math.max(0, fly.open ? glide : 1 - glide))
         if (p >= 1 && !fly.done) { fly.done = true; fly.resolve() }
       } else if (open) { m = 1; dim = 1 }
-      const back = bg.map((c, i) => c + (shade[i] - c) * 0.72 * dim)
+      const back = bg.map((c, i) => c + (shade[i] - c) * 0.5 * dim)
       g.clearColor(back[0], back[1], back[2], 1); g.clear(g.COLOR_BUFFER_BIT)
 
       const lifted = fly ? fly.t : open ? open.t : null
@@ -534,13 +534,13 @@ export function createLensCanvas(root, { base = '/playground/canvas/', topInset 
     if (h > VH * 0.8) { h = VH * 0.8; w = h * ar }
     const to = { x: 0, y: 0, w, h } // centred
     open = { t, to }
-    root.classList.add('is-open')
+    root.classList.add('is-open'); document.documentElement.classList.add('lab-open')
     prepareFull(t); playFull(t)
     flyTo(t, to, true, reduced ? 240 : 820).then(() => { fly = null })
   }
   function hide() {
     if (!open || (fly && !fly.open)) return
-    const { t, to } = open
+    const { t, to } = open; document.documentElement.classList.remove('lab-open')
     flyTo(t, to, false, reduced ? 200 : 600).then(() => { fly = null; open = null; root.classList.remove('is-open'); pauseFull(t) })
   }
 
@@ -627,7 +627,7 @@ export function createLensCanvas(root, { base = '/playground/canvas/', topInset 
 
   return function destroy() {
     cancelAnimationFrame(raf)
-    alive = false
+    alive = false; document.documentElement.classList.remove('lab-open')
     ro.disconnect(); mo.disconnect()
     root.removeEventListener('pointerdown', onDown)
     root.removeEventListener('pointermove', onMove)
