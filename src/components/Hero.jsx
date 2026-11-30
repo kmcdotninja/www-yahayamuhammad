@@ -4,6 +4,7 @@ import TopNav from './TopNav.jsx'
 import RevealHeadline from './RevealHeadline.jsx'
 import HeroStickers from './HeroStickers.jsx'
 import { useStickerPhysics } from '../hooks/useStickerPhysics.js'
+import { KikoLink, BayanLink } from './BioLinks.jsx'
 
 // On phones (≤760px — the same cutoff the headline font uses) the display is
 // so large that each word wants its own line, so we author the breaks
@@ -62,7 +63,8 @@ export default function Hero() {
           mobile, so stickers fall past it and seat on the bottom line below. */}
       <div className="intro__about" data-reveal>
         <p className="intro__bio">
-          I love exploring ideas, playing with interactions, and writing the code behind them.
+          I love exploring ideas, playing with interactions and currently building{' '}
+          <KikoLink /> &amp; <BayanLink />.
         </p>
         {/* Scroll cue hidden for now.
         <a

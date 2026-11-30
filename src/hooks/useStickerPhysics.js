@@ -220,11 +220,16 @@ export function useStickerPhysics(sectionRef) {
         b.enteredTop = false
         b.sleeping = false
       } else {
-        b.cx = clamp(rand(b.hw, freeX(b, 8)), b.hw, W - b.hw)
+        // Most of the pile (7 in 10) drops on the right, clear of the bio on the left, so the words stay
+        // uncovered and the open space is used; the rest anywhere, so the left isn't bare.
+        const hi = freeX(b, 8)
+        const bioRight = obstacles.reduce((m, o) => Math.max(m, o.right), W * 0.4)
+        const lo = Math.random() < 0.7 ? Math.min(bioRight + b.hw, hi) : b.hw
+        b.cx = clamp(rand(lo, hi), b.hw, W - b.hw)
         // Stagger start heights above the top edge so they arrive in a loose
         // sequence rather than a single curtain.
         b.cy = -b.hh - rand(40, 40 + H * 0.7)
-        b.vx = rand(-140, 140)
+        b.vx = lo > b.hw ? rand(-40, 140) : rand(-140, 140)
         b.vy = rand(0, 160)
         b.angle = b.upright ? b.uprightTarget : rand(-25, 25)
         b.spin = b.upright ? 0 : rand(-300, 300)

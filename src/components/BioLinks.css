@@ -1,0 +1,89 @@
+/* The Kiko and Bayan links in the hero bio (BioLinks.jsx). */
+.biolink {
+  position: relative;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: var(--cursor-pointer);
+}
+
+/* the little moment that rises over the word on hover */
+.biolink__pop {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 2px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  translate: -50% 0;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+/* Kiko: up from behind the word with a bounce, then the grin turns into a laugh */
+.biolink__kiko {
+  position: relative;
+  width: 82px;
+  height: 90px;
+  scale: 0.3;
+  translate: 0 40px;
+  rotate: -14deg;
+  transform-origin: 50% 100%;
+  transition: scale 0.2s ease, translate 0.2s ease, rotate 0.2s ease;
+}
+.biolink__kiko img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.biolink__kiko img + img { opacity: 0; transition: opacity 0.12s ease; }
+
+/* Bayan: the glass mark spins up from behind the word, then sways on its axis */
+.biolink__bayan {
+  display: block;
+  width: 96px;
+  height: 96px;
+  scale: 0.3;
+  translate: 0 40px;
+  rotate: -40deg;
+  transform-origin: 50% 100%;
+  perspective: 300px;
+  transition: scale 0.2s ease, translate 0.2s ease, rotate 0.2s ease;
+}
+.biolink__bayan img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@keyframes biolink-sway { 0%, 100% { transform: rotateY(-18deg); } 50% { transform: rotateY(18deg); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .biolink:hover .biolink__pop,
+  .biolink:focus-visible .biolink__pop { opacity: 1; }
+
+  .biolink--kiko:hover .biolink__kiko,
+  .biolink--kiko:focus-visible .biolink__kiko {
+    scale: 1; translate: 0 0; rotate: 0deg;
+    transition: scale 0.5s cubic-bezier(0.34, 1.7, 0.5, 1), translate 0.45s cubic-bezier(0.34, 1.5, 0.5, 1), rotate 0.6s cubic-bezier(0.34, 2, 0.5, 1);
+  }
+  .biolink--kiko:hover .biolink__kiko img + img,
+  .biolink--kiko:focus-visible .biolink__kiko img + img { opacity: 1; transition-delay: 0.45s; }
+
+  .biolink--bayan:hover .biolink__bayan,
+  .biolink--bayan:focus-visible .biolink__bayan {
+    scale: 1; translate: 0 0; rotate: 0deg;
+    transition: scale 0.55s cubic-bezier(0.34, 1.7, 0.5, 1), translate 0.45s cubic-bezier(0.34, 1.5, 0.5, 1), rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .biolink--bayan:hover .biolink__bayan img,
+  .biolink--bayan:focus-visible .biolink__bayan img { animation: biolink-sway 2.4s ease-in-out 0.6s infinite; }
+}
+
+/* touch: plain links, nothing to pop (and nothing to load) */
+@media not ((hover: hover) and (pointer: fine)) {
+  .biolink__pop { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .biolink__pop *, .biolink__pop { transition-duration: 0.01s !important; transition-delay: 0s !important; }
+  .biolink__kiko, .biolink__bayan { scale: 1 !important; translate: 0 0 !important; rotate: 0deg !important; }
+  .biolink__bayan img { animation: none !important; }
+}
+
+/* while a name is hovered, its bio sits above the hero stickers so the moment isn't covered */
+.introC__about:has(.biolink:hover),
+.intro__about:has(.biolink:hover) { z-index: 9; }

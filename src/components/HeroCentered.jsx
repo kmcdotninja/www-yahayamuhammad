@@ -5,6 +5,7 @@ import RevealHeadline from './RevealHeadline.jsx'
 import HeroStickers from './HeroStickers.jsx'
 import StickerInput from './StickerInput.jsx'
 import { useStickerPhysics } from '../hooks/useStickerPhysics.js'
+import { KikoLink, BayanLink } from './BioLinks.jsx'
 
 // Authored line breaks, not wrapping. Broken on phrase boundaries so the
 // closing phrase lands whole on its own line.
@@ -44,7 +45,8 @@ export default function HeroCentered() {
 
       <div className="introC__about">
         <p className="introC__bio" data-sticker-keepout>
-          I love exploring ideas, playing with interactions, and writing the code behind them.
+          I love exploring ideas, playing with interactions and currently building{' '}
+          <KikoLink /> &amp; <BayanLink />.
         </p>
         {/* Scroll cue hidden for now.
         <a
