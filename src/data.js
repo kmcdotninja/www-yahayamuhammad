@@ -14,7 +14,7 @@ const allProjects = [
     link: 'https://rednoxx-design-system.vercel.app/design',
     linkLabel: 'View the design system',
     description:
-      'Rednoxx is a healthcare platform for enrolments, payments, insurance, consultations, prescriptions, labs, surgery, and reporting. Built on a design system with foundations, 36 components, and 30 healthcare blocks, validated across a 50 screen product demo.',
+      'The Rednoxx Design System: the foundations, 36 components, and 30 healthcare blocks behind a hospital platform for enrolments, payments, insurance, consultations, prescriptions, labs, surgery, and reporting. Tested across a 50 screen product demo.',
     roles: ['Product Design', 'Design System Engineer', 'Interaction Design', 'Accessibility'],
     team: [
       { name: 'Jamil Galadanchi', role: 'Project Lead' },

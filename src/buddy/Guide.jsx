@@ -19,7 +19,7 @@ const PAGES = {
     spots: [
       { project: 'KIKO', say: 'Ooh, Kiko! The boss made this so little ones can learn Arabic letters and actually have fun doing it.', link: ['Try Kiko', 'https://trykiko.app'], face: 'happy' },
       { project: 'KUTUBY', say: 'Kutuby is where he spends his days, turning Islamic studies into play. I’m very proud of him.', link: ['Visit Kutuby', 'https://kutuby.com'], face: 'excited' },
-      { project: 'REDNOXX', say: 'This one’s a whole hospital platform on 36 components. I keep his calendar, he does this.', link: ['Peek inside', 'https://rednoxx-design-system.vercel.app/design'], face: 'amazed' },
+      { project: 'REDNOXX', say: 'Not just a few components, this is a whole design system! A hospital platform runs on it. I keep his calendar, he does this.', link: ['Explore the system', 'https://rednoxx-design-system.vercel.app/design'], face: 'amazed' },
       { project: 'COMING SOON', say: 'Psst, I’m not supposed to talk about this one yet. Crypto payments, that’s all you get!', face: 'winking' },
       { sel: '.footer-art', say: 'Liked the tour? I can pencil you in. Yahaya would love to hear from you.', link: MAIL, face: 'loving' },
     ],
