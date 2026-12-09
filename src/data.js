@@ -2,55 +2,6 @@
 // section and the assistant both read `projects` below) without deleting it.
 const allProjects = [
   {
-    name: 'Rednoxx',
-    // Parked as a teaser (same pattern as Groq/Waffle) — the card shows the
-    // board + info but the drawer stays closed. Flip `comingSoon` off and add a
-    // `sections` array to take it fully live.
-    comingSoon: true,
-    // This one is actively being written up, so its ribbon and hover pill
-    // read "Currently Building" instead of the default "Coming Soon".
-    statusLabel: 'Currently Building',
-    // the card opens the live design system rather than waiting on the write-up
-    link: 'https://rednoxx-design-system.vercel.app/design',
-    linkLabel: 'View the design system',
-    description:
-      'Rednoxx is a healthcare platform for enrolments, payments, insurance, consultations, prescriptions, labs, surgery, and reporting. Built on a design system with foundations, 36 components, and 30 healthcare blocks, validated across a 50 screen product demo.',
-    roles: ['Product Design', 'Design System Engineer', 'Interaction Design', 'Accessibility'],
-    team: [
-      { name: 'Jamil Galadanchi', role: 'Project Lead' },
-      { name: 'Ibrahim Muhammad', role: 'Product Manager' },
-      { name: 'Abdulrahman Muhammad', role: 'Lead Engineer' },
-      { name: 'Abdulmalik Muhammad', role: 'Lead Frontend Engineer' },
-      { name: 'Kareema Imam', role: 'Frontend Engineer' },
-    ],
-    // Order is tuned for the masonry, not for reading: the two tall panels (the
-    // registration slip and the discharge summary) are pushed into separate
-    // columns and the short ones spread around them. Grouping them by topic
-    // instead stacked both giants in one column, which left the middle column
-    // ~300px short and opened a dead gap under it.
-    // `{ video, wide }`: a film of the real demo on a Studio Display (V7
-    // Go's way: the product recorded in a browser, played on a display in a
-    // Blender room), across two columns: the HIM patients flow, at an angle.
-    // Second, beside the logo: anywhere later it waits under a taller card and
-    // leaves a hole (the masonry sets a wide tile under the taller of its two).
-    // The slip card sits low, away from the film, which shows the slip itself.
-    images: [
-      '/projects/Rednoxx/Rednoxx%20Logo.webp',
-      { video: '/video/rednoxx/him-patients.mp4', width: 1600, height: 900, wide: true },
-      '/projects/Rednoxx/Foundations.webp',
-      '/projects/Rednoxx/Table.webp',
-      '/projects/Rednoxx/Empty%20State%201.webp',
-      '/projects/Rednoxx/Button.webp',
-      '/projects/Rednoxx/Color%20Token.webp',
-      '/projects/Rednoxx/Components.webp',
-      '/projects/Rednoxx/Drawer.webp',
-      '/projects/Rednoxx/Reg%20Slip.webp',
-      '/projects/Rednoxx/Discharge%20summary.webp',
-      '/projects/Rednoxx/No%20duplicate%20candidates.webp',
-      '/projects/Rednoxx/Badge.webp',
-    ],
-  },
-  {
     name: 'Kiko',
     // A side project, not client work: the third info block reads "Side
     // project" (from `kind`) with the `solo` line in place of a team list.
@@ -157,6 +108,55 @@ const allProjects = [
           { snippet: 'new-in-kiko' },
         ],
       },
+    ],
+  },
+  {
+    name: 'Rednoxx',
+    // Parked as a teaser (same pattern as Groq/Waffle) — the card shows the
+    // board + info but the drawer stays closed. Flip `comingSoon` off and add a
+    // `sections` array to take it fully live.
+    comingSoon: true,
+    // This one is actively being written up, so its ribbon and hover pill
+    // read "Currently Building" instead of the default "Coming Soon".
+    statusLabel: 'Currently Building',
+    // the card opens the live design system rather than waiting on the write-up
+    link: 'https://rednoxx-design-system.vercel.app/design',
+    linkLabel: 'View the design system',
+    description:
+      'Rednoxx is a healthcare platform for enrolments, payments, insurance, consultations, prescriptions, labs, surgery, and reporting. Built on a design system with foundations, 36 components, and 30 healthcare blocks, validated across a 50 screen product demo.',
+    roles: ['Product Design', 'Design System Engineer', 'Interaction Design', 'Accessibility'],
+    team: [
+      { name: 'Jamil Galadanchi', role: 'Project Lead' },
+      { name: 'Ibrahim Muhammad', role: 'Product Manager' },
+      { name: 'Abdulrahman Muhammad', role: 'Lead Engineer' },
+      { name: 'Abdulmalik Muhammad', role: 'Lead Frontend Engineer' },
+      { name: 'Kareema Imam', role: 'Frontend Engineer' },
+    ],
+    // Order is tuned for the masonry, not for reading: the two tall panels (the
+    // registration slip and the discharge summary) are pushed into separate
+    // columns and the short ones spread around them. Grouping them by topic
+    // instead stacked both giants in one column, which left the middle column
+    // ~300px short and opened a dead gap under it.
+    // `{ video, wide }`: a film of the real demo on a Studio Display (V7
+    // Go's way: the product recorded in a browser, played on a display in a
+    // Blender room), across two columns: the HIM patients flow, at an angle.
+    // Second, beside the logo: anywhere later it waits under a taller card and
+    // leaves a hole (the masonry sets a wide tile under the taller of its two).
+    // The slip card sits low, away from the film, which shows the slip itself.
+    images: [
+      '/projects/Rednoxx/Rednoxx%20Logo.webp',
+      { video: '/video/rednoxx/him-patients.mp4', width: 1600, height: 900, wide: true },
+      '/projects/Rednoxx/Foundations.webp',
+      '/projects/Rednoxx/Table.webp',
+      '/projects/Rednoxx/Empty%20State%201.webp',
+      '/projects/Rednoxx/Button.webp',
+      '/projects/Rednoxx/Color%20Token.webp',
+      '/projects/Rednoxx/Components.webp',
+      '/projects/Rednoxx/Drawer.webp',
+      '/projects/Rednoxx/Reg%20Slip.webp',
+      '/projects/Rednoxx/Discharge%20summary.webp',
+      '/projects/Rednoxx/No%20duplicate%20candidates.webp',
+      '/projects/Rednoxx/Badge.webp',
     ],
   },
   {
