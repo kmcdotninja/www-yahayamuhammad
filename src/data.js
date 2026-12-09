@@ -160,36 +160,6 @@ const allProjects = [
     ],
   },
   {
-    name: 'Groq',
-    // Parked as a teaser for now (same pattern as Waffle) — the card shows the
-    // image strip + info but the drawer stays closed. Flip `comingSoon` off and
-    // add a `sections` array to take it fully live.
-    comingSoon: true,
-    description:
-      'Groq is a digital payments platform that works like a bank account for freelancers and businesses: get paid by clients anywhere, hold a balance, and spend it day to day, with crypto handled behind the scenes.',
-    roles: ['Brand Design', 'Product Design', 'Product Strategy', 'Illustration & Icon Design'],
-    team: [
-      { name: 'Yahaya Muhammad', role: 'Product Designer' },
-      { name: 'Saidu Bello', role: 'Backend Developer' },
-      { name: 'Moses Chimaso', role: 'Frontend Developer' },
-    ],
-    // Flat array drives the horizontal scroller on the works page.
-    images: [
-      '/projects/Groq/1.png',
-      '/projects/Groq/2.png',
-      '/projects/Groq/3.png',
-      '/projects/Groq/4.png',
-      '/projects/Groq/5.png',
-      '/projects/Groq/6.png',
-      '/projects/Groq/7.png',
-      '/projects/Groq/8.png',
-      '/projects/Groq/9.png',
-      '/projects/Groq/10.png',
-      '/projects/Groq/11.png',
-      '/projects/Groq/12.png',
-    ],
-  },
-  {
     name: 'Kutuby',
     // Case study parked for now (Kiko's pattern): the `sections` below stay
     // written, but the drawer stays closed and the card opens the website.
@@ -276,6 +246,36 @@ const allProjects = [
           '/projects/kutuby/website-4.png',
         ],
       },
+    ],
+  },
+  {
+    name: 'Groq',
+    // Parked as a teaser for now (same pattern as Waffle) — the card shows the
+    // image strip + info but the drawer stays closed. Flip `comingSoon` off and
+    // add a `sections` array to take it fully live.
+    comingSoon: true,
+    description:
+      'Groq is a digital payments platform that works like a bank account for freelancers and businesses: get paid by clients anywhere, hold a balance, and spend it day to day, with crypto handled behind the scenes.',
+    roles: ['Brand Design', 'Product Design', 'Product Strategy', 'Illustration & Icon Design'],
+    team: [
+      { name: 'Yahaya Muhammad', role: 'Product Designer' },
+      { name: 'Saidu Bello', role: 'Backend Developer' },
+      { name: 'Moses Chimaso', role: 'Frontend Developer' },
+    ],
+    // Flat array drives the horizontal scroller on the works page.
+    images: [
+      '/projects/Groq/1.png',
+      '/projects/Groq/2.png',
+      '/projects/Groq/3.png',
+      '/projects/Groq/4.png',
+      '/projects/Groq/5.png',
+      '/projects/Groq/6.png',
+      '/projects/Groq/7.png',
+      '/projects/Groq/8.png',
+      '/projects/Groq/9.png',
+      '/projects/Groq/10.png',
+      '/projects/Groq/11.png',
+      '/projects/Groq/12.png',
     ],
   },
   {

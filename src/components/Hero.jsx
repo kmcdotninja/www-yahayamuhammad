@@ -63,7 +63,7 @@ export default function Hero() {
           mobile, so stickers fall past it and seat on the bottom line below. */}
       <div className="intro__about" data-reveal>
         <p className="intro__bio">
-          I love exploring ideas, playing with interactions and currently building{' '}
+          I love exploring ideas, playing with motion and currently building{' '}
           <KikoLink /> &amp; <BayanLink />.
         </p>
         {/* Scroll cue hidden for now.

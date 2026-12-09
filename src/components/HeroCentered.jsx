@@ -45,7 +45,7 @@ export default function HeroCentered() {
 
       <div className="introC__about">
         <p className="introC__bio" data-sticker-keepout>
-          I love exploring ideas, playing with interactions and currently building{' '}
+          I love exploring ideas, playing with motion and currently building{' '}
           <KikoLink /> &amp; <BayanLink />.
         </p>
         {/* Scroll cue hidden for now.
