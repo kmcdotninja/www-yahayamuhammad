@@ -11,7 +11,7 @@ import { LIVES, fingerOn, tellTime } from './lives.js'
 
 // data.js names a piece as { snippet: 'nexaero-flight' }
 export default function NexaeroCard({ piece: name }) {
-  const { ratio, w, fill, full, tone, label, body } = PIECES[name]
+  const { ratio, w, fill, full, tone, label, body, tap } = PIECES[name]
   const card = useRef(null)
   const stage = useRef(null)
   const on = useOnScreen(card, '0px')
@@ -47,8 +47,9 @@ export default function NexaeroCard({ piece: name }) {
   }, [on, name])
 
   return (
-    <div ref={card} className={`nx${tone ? ` nx--${tone}` : ''}${full ? ' nx--full' : ''}${on ? ' is-live' : ''}`} style={{ aspectRatio: ratio }} role="img" aria-label={label}>
+    <div ref={card} className={`nx${tone ? ` nx--${tone}` : ''}${full ? ' nx--full' : ''}${on ? ' is-live' : ''}`} style={{ aspectRatio: ratio }} role={tap ? 'group' : 'img'} aria-label={label}>
       {body ? <div ref={stage} className="nx__stage" aria-hidden="true">{body}</div> : <Img src="logo.svg" className="nx__logo" />}
+      {tap && <button type="button" className="nx__tap" aria-label={tap} onClick={(e) => { e.stopPropagation(); LIVES[name].tap(stage.current.firstElementChild, prefersReducedMotion()) }} />}
     </div>
   )
 }

@@ -137,6 +137,13 @@
 .nx-chip p { position: absolute; left: 34.5px; top: 9.5px; color: #cdc8c2; font-variant-numeric: tabular-nums; } .nx-chip p span { color: #f4f3f1; }
 .nx-chip .seat { position: absolute; left: 119.5px; top: 0; width: 61.1px; height: 100%; transition: scale 160ms ease; } .nx-chip .seat::before { content: ''; position: absolute; left: 0; top: 10.3px; width: 0.7px; height: 13.8px; background: rgb(244 243 241 / 0.14); }
 .works--grid .project__tile .nx-chip .seat img { left: 11.3px; top: 13.1px; width: 12px; } .nx-chip .seat p { left: 29.4px; color: #f4f3f1; }
+/* its pass: the ground darkens behind it, and the chip waits without its ticket */
+.nx { transition: background-color 420ms ease; } .nx--ember.is-lit { background: #1c1715; }
+.nx-chip .seat img { transition: opacity 140ms ease; } .nx:not(.nx-board) .nx-chip.is-away .seat img { opacity: 0; transition-duration: 0ms; }
+.nx__tap { position: absolute; z-index: 4; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; } .nx__tap:focus-visible { outline: 3px solid #fff; outline-offset: -8px; border-radius: 16px; }
+.nx-board__veil { position: absolute; z-index: 4; left: -1200px; top: -1000px; width: 4200px; height: 3200px; background: #0f0c0b; opacity: 0; pointer-events: none; transition: opacity 420ms ease; } .nx-board__world.is-lit .nx-board__veil { opacity: 0.9; }
+.nx-board__world.fly--soon { transition: transform 1000ms cubic-bezier(0.5, 0, 0.15, 1); } .nx-board__world.is-lit .nx-board__corners { opacity: 0; }
+.nx-board__at.is-front { z-index: 5; }
 
 /* the captain */
 .nx-crew { width: 492.2px; height: 140.3px; border-radius: 18.3px; background: #1d1a18; }

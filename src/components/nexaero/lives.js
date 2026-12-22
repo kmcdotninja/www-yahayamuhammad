@@ -1,6 +1,7 @@
 // What each Nexaero piece does while it is on screen, over and over. A life gets `at` (find an element in the piece),
 // the piece itself, its finger, `wait`, and `rest` (a wait the board can cut short when its camera arrives); when the card leaves the screen `wait` stops resolving, so the life ends there.
 import { MEALS, POSTERS, dockOn } from './dock.js'
+import { passOn } from './pass.js'
 
 const wordsOf = (piece) => [...piece.querySelectorAll('.words span')]
 
@@ -44,6 +45,28 @@ const show = (piece, i, now) => ['.art img', '.title'].forEach((group) => piece.
   if (n === i && !now) { el.style.transition = 'none'; el.classList.remove('was'); void el.offsetWidth; el.style.transition = '' }
   el.classList.toggle('now', n === i)
 }))
+
+// The seat chip's pass. On its own card the ticket is handed to you and the ground darkens behind it, as the screen does
+// in the app; on the board it prints out from under the chip, over the other pieces.
+const pass = (piece) => (piece.nxPass ||= (() => {
+  const board = piece.closest('.nx-board')
+  return passOn(piece.parentNode, {
+    kind: board ? 'print' : 'lift', from: board ? { x: 90, y: 43 } : { x: 136.8, y: 17.3 }, art: '/projects/nexaero/', strip: 190,
+    onHome: () => {
+      away(piece, false)
+      if (!board) piece.querySelector('.seat').animate([{ scale: 1 }, { scale: 1.12, offset: 0.35 }, { scale: 0.98, offset: 0.7 }, { scale: 1 }], { duration: 320, easing: 'ease-out' })
+    },
+  })
+})())
+const away = (piece, on) => { (piece.closest('.nx-board__world') || piece.closest('.nx'))?.classList.toggle('is-lit', on); piece.classList.toggle('is-away', on); piece.parentNode.classList.toggle('is-front', on) }
+const showPass = (piece, on, still) => {
+  if (!on) { piece.closest('.nx-board__world, .nx')?.classList.remove('is-lit'); pass(piece).close(still); return }
+  const board = piece.closest('.nx-board'), room = board && board.clientWidth / (piece.getBoundingClientRect().width / piece.offsetWidth)
+  const w = board ? Math.min(440, room * 0.78) : 208, down = 72 + w * 0.202 // the pass's middle, below the slot
+  away(piece, true); if (board) piece.nxLook(down - 17.3)
+  pass(piece).open(board ? { x: 90.3, y: down, w } : { x: 90.3, y: 17.3, w }, still)
+}
+const MINE = 9000 // how long a pass someone opened themselves stays theirs
 
 export const LIVES = {
   film: {
@@ -168,7 +191,28 @@ export const LIVES = {
       await wait(700)
     },
   },
-  chip: { live: async ({ at, finger, wait, rest }) => { await finger.tap(149, 17, at('.seat')); await wait(350); finger.hide(); await rest(4200) } },
+  chip: {
+    rest: (at, piece) => { piece.nxPass?.drop(); piece.nxHeld = 0; away(piece, false) },
+    // a visitor's own tap: it answers at once, and the finger leaves the card to them for a while
+    tap: (piece, still) => { piece.nxHeld = Date.now(); showPass(piece, !pass(piece).out, still) },
+    live: async ({ at, piece, finger, wait, rest }) => {
+      const mine = () => Date.now() - (piece.nxHeld || 0) < MINE
+      if (piece.closest('.nx-board')) { // only when the camera is here to see it
+        await rest(2e9)
+        await finger.tap(149, 17, at('.seat')); showPass(piece, true); await wait(350); finger.hide(); await wait(3700)
+        showPass(piece, false); await wait(900)
+        return
+      }
+      if (mine()) { finger.hide(); await wait(400); return }
+      if (!pass(piece).out) {
+        await finger.move(149, 17); if (mine()) return
+        await finger.tap(149, 17, at('.seat')); if (mine()) return
+        showPass(piece, true); await wait(350); finger.hide(); await wait(3300); if (mine()) return
+      }
+      await finger.tap(152, 44, piece); if (mine()) return
+      showPass(piece, false); await wait(350); finger.hide(); await wait(2400)
+    },
+  },
 }
 
 export const fingerOn = (piece, wait) => {

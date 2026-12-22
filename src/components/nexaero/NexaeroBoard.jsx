@@ -3,6 +3,7 @@ import './NexaeroSnippets.css'
 import { useOnScreen, prefersReducedMotion } from '../../hooks/useOnScreen.js'
 import { BOARD_PIECES, PIECES } from './pieces.jsx'
 import { LIVES, fingerOn, tellTime } from './lives.js'
+import { frameUp } from './framing.js'
 
 // One design language: every piece of the interface on one endless board, each in use on its own time, and a camera that
 // travels from one to the next. It runs only while on screen; reduced motion shows the opening view, still.
@@ -58,6 +59,7 @@ export default function NexaeroBoard() {
   const worldRef = useRef(null)
   const cornersRef = useRef(null)
   const view = useRef(null)
+  const cards = useRef(null)
   const on = useOnScreen(card, '0px')
 
   const frame = () => {
@@ -65,9 +67,11 @@ export default function NexaeroBoard() {
     let [x, y, k] = OPENING
     k *= base
     if (view.current) {
-      const [name, w, h] = view.current
-      k = Math.min((W * 0.72) / w, (H * 0.6) / h, base * 1.75); x = AT[name][0] + w / 2; y = AT[name][1] + h / 2
+      const [name, w, h, , dy = 0] = view.current
+      k = Math.min((W * 0.72) / w, (H * 0.6) / h, base * 1.75); x = AT[name][0] + w / 2; y = AT[name][1] + h / 2 + dy
     }
+    cards.current ||= [...worldRef.current.querySelectorAll('.nx-board__at')].map((el) => [el.offsetLeft, el.offsetTop, el.firstElementChild.offsetWidth, el.firstElementChild.offsetHeight])
+    ;({ x, y, k } = frameUp(cards.current, { x, y, k }, W, H, { still: view.current?.length > 4 }))
     worldRef.current.style.transform = `translate(${W / 2 - x * k}px, ${H / 2 - y * k}px) scale(${k})`
   }
 
@@ -83,6 +87,10 @@ export default function NexaeroBoard() {
     let live = true
     const wait = (ms) => new Promise((ok) => { setTimeout(() => live && ok(), ms) })
     const cue = {}
+    // the pass takes the middle of the view while it is out: the chip hands the camera on, `down` below its own middle
+    world.querySelector('[data-piece="chip"]').firstElementChild.nxLook = (down) => {
+      view.current = ['chip', 181, 35, 'Trip status', down]; world.classList.add('fly', 'fly--soon'); frame()
+    }
     tellTime(world)
     const ticking = setInterval(() => tellTime(world), 200)
 
@@ -103,11 +111,11 @@ export default function NexaeroBoard() {
       await wait(1800)
       for (;;) for (const stop of STOPS) {
         const [name, w, h, title] = stop, pad = 8
-        corners.classList.remove('show'); world.classList.add('fly'); view.current = stop; frame()
+        corners.classList.remove('show'); world.classList.remove('fly--soon'); world.classList.add('fly'); view.current = stop; frame()
         await wait(1100)
         Object.assign(corners.style, { left: `${AT[name][0] - pad}px`, top: `${AT[name][1] - pad}px`, width: `${w + pad * 2}px`, height: `${h + pad * 2}px` })
         corners.querySelector('span').textContent = title; corners.classList.add('show'); cue[name]?.()
-        await wait(2900)
+        await wait(name === 'chip' ? 5800 : 2900) // the pass needs time to print, be read and go back
       }
     })()
 
@@ -115,7 +123,7 @@ export default function NexaeroBoard() {
       live = false
       clearInterval(ticking)
       ends.forEach((end) => end())
-      corners.classList.remove('show'); world.classList.remove('fly')
+      corners.classList.remove('show'); world.classList.remove('fly', 'fly--soon')
       view.current = null
       if (box.isConnected) frame()
     }
@@ -125,6 +133,7 @@ export default function NexaeroBoard() {
     <div ref={card} className={`nx nx-board${on ? ' is-live' : ''}`} role="img" aria-label="The parts of the Nexaero interface on one board: film cards, flight details, a window with a shade, meals, places, announcements, the trip status, the boarding pass and a map">
       <div ref={worldRef} className="nx-board__world" aria-hidden="true">
         <Pieces />
+        <div className="nx-board__veil" />
         <div ref={cornersRef} className="nx-board__corners"><i /><i /><i /><i /><span /></div>
       </div>
     </div>

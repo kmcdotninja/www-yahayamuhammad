@@ -93,7 +93,7 @@ export const PIECES = {
     ),
   },
   chip: {
-    ratio: '2 / 1', w: 180.6, fill: 0.72, tone: 'ember', label: 'The trip status: time left and your seat',
+    ratio: '2 / 1', w: 180.6, fill: 0.72, tone: 'ember', label: 'The trip status: time left and your seat, which hands you your boarding pass', tap: 'Seat 18A, show the boarding pass',
     body: (
       <div className="nx__piece nx-chip">
         <svg viewBox="0 0 23 23"><circle cx="11.5" cy="11.5" r="8.95" /><circle cx="11.5" cy="11.5" r="8.95" pathLength="1" strokeDasharray="1" strokeDashoffset="0.52" transform="rotate(-90 11.5 11.5)" /></svg>
