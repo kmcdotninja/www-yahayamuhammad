@@ -97,6 +97,18 @@
 .nx-dish .nx__pill { left: 0; top: 180.8px; width: 100%; height: 27.5px; background: #1a1817; color: #f4f3f1; font-size: 9.16px; }
 .nx-dish.is-on .nx__pill { background: var(--ember); color: #1a1009; }
 
+/* the meals, moved by dock.js; the button splits in two and closes up again on a spring */
+.nx-meals { width: 442px; height: 442px; --spring: linear(0, 0.233, 0.453, 0.644, 0.797, 0.913, 0.994, 1.046, 1.074, 1.085, 1.083, 1.074, 1.062, 1.048, 1.035, 1.023, 1.013, 1.006, 1.001, 0.998, 0.996, 0.995, 0.995, 0.995, 0.996, 0.997, 0.998, 0.999, 1); }
+.nx-meals .meal { position: absolute; left: 78.5px; top: 41px; width: 285px; height: 285px; border-radius: 27px; overflow: hidden; will-change: transform; }
+.works--grid .project__tile .nx-meals .meal img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nx-meals .meal p { position: absolute; left: 11.5px; top: 11.5px; padding: 6px 12px; border-radius: 99px; background: #2b2a29; font-size: 14.5px; line-height: 18px; }
+.nx-meals .nx__pill, .nx-meals .shut { top: 348px; height: 40.5px; }
+.nx-meals .nx__pill { left: 97.2px; width: 247.6px; background: #1a1817; color: #f4f3f1; font-size: 14px; transition: width 760ms var(--spring), scale 160ms ease, background 260ms ease, color 260ms ease; }
+.nx-meals .shut { position: absolute; left: 304.3px; width: 40.5px; border-radius: 50%; background: #1a1817; transform: translateX(-30px) scale(0.5); opacity: 0; transition: transform 760ms var(--spring), opacity 120ms ease 120ms, scale 160ms ease; }
+.nx-meals .shut svg { position: absolute; inset: 14px; fill: none; stroke: #f4f3f1; stroke-width: 1.6; stroke-linecap: round; transform: rotate(-90deg); transition: transform 760ms var(--spring); }
+.nx-meals.is-on .nx__pill { width: 199px; background: var(--ember); color: #1a1009; }
+.nx-meals.is-on .shut { transform: none; opacity: 1; transition-delay: 60ms, 0ms, 0ms; } .nx-meals.is-on .shut svg { transform: none; }
+
 /* a place */
 .nx-place { width: 343.4px; height: 267px; border-radius: 17.2px; color: #fff; }
 .nx-place div { position: absolute; inset: 0; transform: translateX(100%); transition: transform 900ms cubic-bezier(0.6, 0, 0.15, 1); }

@@ -20,7 +20,7 @@ const allProjects = [
       { video: '/video/nexaero/seat-welcome.mp4', width: 2000, height: 1440, wide: true },
       { snippet: 'nexaero-flight' },
       { snippet: 'nexaero-film' },
-      { snippet: 'nexaero-dish' },
+      { snippet: 'nexaero-meals' },
       { video: '/video/nexaero/belt.mp4', width: 960, height: 960 },
       { video: '/video/nexaero/seat-catering.mp4', width: 2000, height: 1440, wide: true },
       { image: '/projects/nexaero/pass-back.webp', width: 1200, height: 800 },

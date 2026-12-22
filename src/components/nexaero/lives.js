@@ -1,5 +1,7 @@
 // What each Nexaero piece does while it is on screen, over and over. A life gets `at` (find an element in the piece),
 // the piece itself, its finger, `wait`, and `rest` (a wait the board can cut short when its camera arrives); when the card leaves the screen `wait` stops resolving, so the life ends there.
+import { dockOn } from './dock.js'
+
 const wordsOf = (piece) => [...piece.querySelectorAll('.words span')]
 
 // where an element's middle is, in its piece
@@ -14,6 +16,7 @@ export const put = (el, text) => {
 
 const shade = (at, y, ms) => { const s = at('.shade'); s.style.transitionDuration = `${ms}ms`; s.style.transform = `translateY(${y}px)` }
 const choose = (at, piece, on) => { piece.classList.toggle('is-on', on); put(at('.nx__swap'), on ? '✓ Your meal' : 'Choose') }
+const cart = (at, piece, on) => { piece.classList.toggle('is-on', on); put(at('.nx__swap'), on ? 'Add to cart' : 'Choose'); piece.nxDock.choose(on) }
 const save = (at, piece, on) => { piece.classList.toggle('is-on', on); put(at('.nx__swap'), on ? 'Saved to your trip' : 'Save this place') }
 // the film never stops while the card is on screen: Play only clears the title away, and a tap brings it back
 const watch = (piece, on) => piece.classList.toggle('is-on', on)
@@ -56,12 +59,28 @@ export const LIVES = {
     rest: (at, piece) => choose(at, piece, false),
     live: async ({ at, piece, finger, wait, rest }) => { await finger.tap(84, 194.5, at('.nx__pill')); choose(at, piece, !piece.classList.contains('is-on')); await wait(500); finger.hide(); await rest(3600) },
   },
+  // flick through the dock, choose what lands in the middle, change your mind, and on to the next
+  meals: {
+    rest: (at, piece) => { if (piece.nxDock) { cart(at, piece, false); piece.nxDock.reset() } },
+    live: async ({ at, piece, finger, wait, rest }) => {
+      const dock = (piece.nxDock ||= dockOn(piece))
+      piece.querySelectorAll('img').forEach((img) => { img.loading = 'eager' })
+      for (const by of [2, 2, 3]) { // never stops on the one that is sold out
+        await finger.tap(221, 368, at('.nx__pill')); cart(at, piece, true); await wait(420); finger.hide(); await wait(1500)
+        await finger.tap(324, 368, at('.shut')); cart(at, piece, false); await wait(420); finger.hide(); await rest(900)
+        await finger.move(320, 200, 450); finger.press(true); await wait(140)
+        dock.hold(finger.x); finger.move(40, 200, 560); await wait(330)
+        dock.letGo(by); finger.hide(); await rest(1900)
+      }
+    },
+  },
   save: {
     rest: (at, piece) => save(at, piece, false),
     live: async ({ at, piece, finger, wait, rest }) => { await finger.tap(137, 18, at('.nx__pill')); save(at, piece, !piece.classList.contains('is-on')); await wait(500); finger.hide(); await rest(3800) },
   },
   place: {
     live: async ({ piece, finger, wait, rest }) => {
+      piece.querySelectorAll('img').forEach((img) => { img.loading = 'eager' }) // the next cities are ready before they slide in
       await finger.move(270, 170, 450); finger.press(true); finger.move(90, 170, 420); await wait(90)
       const cards = [...piece.children], i = cards.findIndex((c) => c.classList.contains('now')), now = cards[i], next = cards[(i + 1) % cards.length]
       cards.forEach((c) => { if (c !== now) { c.style.transition = 'none'; c.classList.remove('was'); void c.offsetWidth; c.style.transition = '' } })
@@ -135,7 +154,8 @@ export const fingerOn = (piece, wait) => {
   }
   const press = (on) => el.classList.toggle('down', on)
   const tap = async (x, y, target) => { await move(x, y); press(true); target.classList.add('is-down'); await wait(170); press(false); target.classList.remove('is-down') }
-  return { move, press, tap, hide: () => el.classList.remove('show', 'down'), remove: () => el.remove() }
+  const x = () => parseFloat(getComputedStyle(el).translate) || 0 // where it is right now, mid-move
+  return { move, press, tap, x, hide: () => el.classList.remove('show', 'down'), remove: () => el.remove() }
 }
 
 // Numbers roll like a flight display: a digit that changes slides out as the next slides in behind it, down when the

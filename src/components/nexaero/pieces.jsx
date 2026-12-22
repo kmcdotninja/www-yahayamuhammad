@@ -1,7 +1,11 @@
 import { Cell, Img, T, Words } from './parts.jsx'
+import { FIRST, MEALS, place } from './dock.js'
 
 // the 3D icons, placed as in Figma: file, left, top, size
 const ICONS = [['plane-3d', 66, 19, 72], ['globe', 181, 19, 76], ['pin-3d', 300, 19, 76], ['meal-3d', 64, 96, 76], ['ticket-3d', 183, 96, 76], ['clock', 302, 96, 76], ['coffee', 183, 173, 76]]
+
+// the place card's cities, in the order they are swiped (photos: Unsplash)
+const CITIES = [['london', 'London'], ['tokyo', 'Tokyo'], ['cape-town', 'Cape Town'], ['new-york', 'New York'], ['singapore', 'Singapore'], ['istanbul', 'Istanbul'], ['rio', 'Rio de Janeiro']]
 
 // `ratio` reserves the card's height; `fill` is how much of the card's width the piece takes; `w` is the piece's width.
 // `full`: the piece fills its card, edge to edge (its `.nx--full` styles), while on the board it keeps its own size.
@@ -66,17 +70,21 @@ export const PIECES = {
       </div>
     ),
   },
-  dish: {
-    ratio: '1 / 1', w: 167.1, fill: 0.56, label: 'Choosing a meal',
-    body: <div className="nx__piece nx-dish"><Img src="dish.webp" className="photo" /><div className="nx__pill"><i className="nx__swap">Choose</i></div></div>,
+  meals: {
+    ratio: '1 / 1', w: 442, fill: 1, label: 'Choosing a meal: a row of dishes that swell as they pass the middle, and a button to add one to the cart',
+    body: (
+      <div className="nx__piece nx-meals">
+        {MEALS.map((meal, i) => <div key={meal} className="meal" style={{ transform: place(i, FIRST) }}><Img src={`dock-${meal}.webp`} />{meal === 'salmon' && <p>Sold out</p>}</div>)}
+        <div className="shut"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9m0-9l-9 9" /></svg></div>
+        <div className="nx__pill"><i className="nx__swap">Choose</i></div>
+      </div>
+    ),
   },
   place: {
-    ratio: '1 / 1', w: 343.4, fill: 1.01, full: true, tone: 'dark', label: 'Places to see in London, swiped through',
+    ratio: '1 / 1', w: 343.4, fill: 1.01, full: true, tone: 'dark', label: 'Seven of the cities Nexaero flies to, swiped through',
     body: (
       <div className="nx__piece nx-place nx__cut">
-        <div className="now"><Img src="south-bank.webp" /><p>South Bank</p></div>
-        <div><Img src="notting-hill.webp" /><p>Notting Hill</p></div>
-        <div><Img src="hyde-park.webp" /><p>Hyde Park</p></div>
+        {CITIES.map(([src, city], i) => <div key={src} className={i ? undefined : 'now'}><Img src={`${src}.webp`} /><p>{city}</p></div>)}
       </div>
     ),
   },
@@ -137,8 +145,9 @@ export const BOARD_PIECES = {
   ),
   qr: <div className="nx__piece nx-qr"><Img src="qr.png" /></div>,
   food: <div className="nx__piece nx-food"><Img src="meal.webp" /><p>Food and drink</p><p className="open">Open now</p></div>,
+  dish: <div className="nx__piece nx-dish"><Img src="dish.webp" className="photo" /><div className="nx__pill"><i className="nx__swap">Choose</i></div></div>,
   dish2: <div className="nx__piece nx-dish"><Img src="machboos.webp" className="photo" /><div className="nx__pill"><i className="nx__swap">Choose</i></div></div>,
-  place2: <div className="nx__piece nx-place nx-place--big nx__cut"><div className="now"><Img src="covent-garden.webp" /><p>Covent Garden</p></div></div>,
+  place2: <div className="nx__piece nx-place nx-place--big nx__cut"><div className="now"><Img src="cape-town-wide.webp" /><p>Cape Town</p></div></div>,
   station: <div className="nx__piece nx-info"><Img src="pin.webp" /><p>Nearest station</p><p>Hyde Park Corner or Marble Arch</p></div>,
   heathrow: <div className="nx__piece nx-info nx-info--two"><Img src="plane.webp" /><p>From Heathrow</p><p>Direct on the Piccadilly line, about 45<br />min</p></div>,
   spring: (
