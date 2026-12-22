@@ -70,7 +70,7 @@ export const PIECES = {
     ),
   },
   posters: {
-    ratio: '1 / 1', w: 442, fill: 1, tone: 'icons', label: 'The films on board: an endless row of posters, each swelling as it passes the middle',
+    ratio: '1 / 1', w: 442, fill: 1, label: 'The films on board: an endless row of posters, each swelling as it passes the middle',
     body: <div className="nx__piece nx-posters">{POSTERS.items.map((film, i) => <div key={film} className="item" style={{ transform: place(POSTERS, i, POSTERS.first) }}><Img src={`poster-${film}.webp`} /></div>)}</div>,
   },
   // not on the page for now: the catering film shows the meals (kept to use again)
