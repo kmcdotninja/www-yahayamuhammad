@@ -62,6 +62,12 @@
 @keyframes nx-play { from { transform: scaleX(0.02); } to { transform: scaleX(1); } }
 .nx-film.is-on .copy { opacity: 0; transform: translateY(6px); } .nx-film.is-on::after { opacity: 0.35; } .nx-film.is-on .line { opacity: 1; }
 
+/* the trailer, drawn large and scaled down so YouTube sends a sharp picture; the line runs below it, in the black */
+.nx-film .trailer { position: absolute; z-index: 2; left: 0; top: 50%; width: 1373.6px; height: 772.65px; border: 0; transform-origin: 0 0; transform: scale(0.25) translateY(-50%); opacity: 0; pointer-events: none; transition: opacity 600ms ease; }
+.nx-film .scene { transition: opacity 600ms ease; } .nx-film::after { transition: opacity 500ms ease; }
+.nx-film.is-rolling { background: #000; } .nx-film.is-rolling .scene, .nx-film.is-rolling::after { opacity: 0; }
+.nx-film.is-rolling .trailer { opacity: 1; pointer-events: auto; }
+
 /* flight details */
 .nx-flight { width: 233.5px; height: 403.1px; border-radius: 17.2px; background: #1a1817; font-size: 9.22px; line-height: 12.4px; color: #a8a29c; }
 .nx-flight > * { position: absolute; left: 14.7px; }

@@ -1,6 +1,7 @@
 // What each Nexaero piece does while it is on screen, over and over. A life gets `at` (find an element in the piece),
 // the piece itself, its finger, `wait`, and `rest` (a wait the board can cut short when its camera arrives); when the card leaves the screen `wait` stops resolving, so the life ends there.
 import { MEALS, POSTERS, dockOn } from './dock.js'
+import { trailerOn } from './trailer.js'
 
 const wordsOf = (piece) => [...piece.querySelectorAll('.words span')]
 
@@ -18,6 +19,8 @@ const shade = (at, y, ms) => { const s = at('.shade'); s.style.transitionDuratio
 const choose = (at, piece, on) => { piece.classList.toggle('is-on', on); put(at('.nx__swap'), on ? '✓ Your meal' : 'Choose') }
 const cart = (at, piece, on) => { piece.classList.toggle('is-on', on); put(at('.nx__swap'), on ? 'Add to cart' : 'Choose'); piece.nxDock.choose(on) }
 const save = (at, piece, on) => { piece.classList.toggle('is-on', on); put(at('.nx__swap'), on ? 'Saved to your trip' : 'Save this place') }
+// Dune: Part Three, the official trailer on Warner Bros.' channel, from the second it starts here
+const DUNE = 'NdvqHc56lE0', DUNE_FROM = 23
 // the picture never stops moving while the card is on screen: Play clears the title away and shows the line, a tap brings the title back
 const watch = (piece, on) => piece.classList.toggle('is-on', on)
 
@@ -38,10 +41,13 @@ const show = (piece, i, now) => ['.art img', '.title'].forEach((group) => piece.
 
 export const LIVES = {
   film: {
-    rest: (at, piece) => watch(piece, false),
+    rest: (at, piece) => { watch(piece, false); piece.nxTrailer?.remove(); piece.nxTrailer = null; at('.line i').style.cssText = '' },
     live: async ({ at, piece, finger, wait, rest }) => {
-      await finger.tap(...middle(at('.nx__pill'), piece), at('.nx__pill')); watch(piece, true); await wait(350); finger.hide(); await rest(7000)
-      await finger.tap(210, piece.offsetHeight * 0.484, at('.copy')); watch(piece, false); await wait(350); finger.hide(); await rest(2600)
+      // on its own card it plays the trailer; small on the board, the picture is enough
+      if (piece.closest('.nx--full')) piece.nxTrailer ||= trailerOn(piece, DUNE, DUNE_FROM, (done) => { at('.line i').style.cssText = `animation: none; transform: scaleX(${done})` })
+      const film = piece.nxTrailer
+      await finger.tap(...middle(at('.nx__pill'), piece), at('.nx__pill')); watch(piece, true); film?.play(); await wait(350); finger.hide(); await rest(film ? 20000 : 7000)
+      await finger.tap(210, piece.offsetHeight * (film ? 0.9 : 0.484), at('.copy')); film?.pause(); watch(piece, false); await wait(350); finger.hide(); await rest(film ? 4200 : 2600)
     },
   },
   window: {
