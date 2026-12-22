@@ -76,7 +76,7 @@ export const PIECES = {
       <div className="nx__piece nx-meals">
         {MEALS.map((meal, i) => <div key={meal} className="meal" style={{ transform: place(i, FIRST) }}><Img src={`dock-${meal}.webp`} />{meal === 'salmon' && <p>Sold out</p>}</div>)}
         <div className="shut"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9m0-9l-9 9" /></svg></div>
-        <div className="nx__pill"><i className="nx__swap">Choose</i></div>
+        <div className="nx__pill"><b className="n">1</b><i className="nx__swap">Choose</i></div>
       </div>
     ),
   },
