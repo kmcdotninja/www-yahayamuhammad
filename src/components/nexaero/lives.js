@@ -21,6 +21,15 @@ const save = (at, piece, on) => { piece.classList.toggle('is-on', on); put(at('.
 // the picture never stops moving while the card is on screen: Play clears the title away and shows the line, a tap brings the title back
 const watch = (piece, on) => piece.classList.toggle('is-on', on)
 
+// the clip waits, loaded, behind the picture and takes its place once it is really playing; the line follows its time
+const clipIn = (at, piece) => {
+  const clip = Object.assign(document.createElement('video'), { className: 'clip', src: '/video/nexaero/dune.mp4', muted: true, loop: true, playsInline: true, preload: 'auto' })
+  clip.addEventListener('playing', () => piece.classList.add('is-rolling'))
+  clip.addEventListener('timeupdate', () => { at('.line i').style.cssText = `animation: none; transform: scaleX(${Math.max(0.02, clip.currentTime / (clip.duration || 1))})` })
+  at('.scene').after(clip)
+  return clip
+}
+
 // the map's streets and its pin move together: the pin sits at the centre they scale from, so it only needs the shift
 const FLOWN = 1.5, HAND = 'cubic-bezier(0.5, 0, 0.2, 1)'
 const lay = (at, x, y, scale, ms, ease = 'cubic-bezier(0.6, 0, 0.1, 1)') => {
@@ -38,10 +47,15 @@ const show = (piece, i, now) => ['.art img', '.title'].forEach((group) => piece.
 
 export const LIVES = {
   film: {
-    rest: (at, piece) => watch(piece, false),
+    rest: (at, piece) => { watch(piece, false); piece.classList.remove('is-rolling'); piece.nxClip?.remove(); piece.nxClip = null; at('.line i').style.cssText = '' },
     live: async ({ at, piece, finger, wait, rest }) => {
-      await finger.tap(...middle(at('.nx__pill'), piece), at('.nx__pill')); watch(piece, true); await wait(350); finger.hide(); await rest(7000)
-      await finger.tap(210, piece.offsetHeight * 0.484, at('.copy')); watch(piece, false); await wait(350); finger.hide(); await rest(2600)
+      // on its own card Play runs the clip; small on the board, the moving picture is enough
+      if (piece.closest('.nx--full')) piece.nxClip ||= clipIn(at, piece)
+      const clip = piece.nxClip
+      await finger.tap(...middle(at('.nx__pill'), piece), at('.nx__pill')); watch(piece, true); clip?.play().catch(() => {}); await wait(350); finger.hide(); await rest(clip ? 11500 : 7000)
+      await finger.tap(210, piece.offsetHeight * 0.484, at('.copy')); watch(piece, false); piece.classList.remove('is-rolling'); await wait(350); finger.hide()
+      await wait(500); if (clip) { clip.pause(); clip.currentTime = 0 }
+      await rest(2600)
     },
   },
   window: {
