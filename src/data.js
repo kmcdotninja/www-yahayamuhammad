@@ -3,16 +3,15 @@
 const allProjects = [
   {
     name: 'Nexaero',
-    // An independent concept (Kiko's pattern: no team, the third block is `solo`). The prototype isn't hosted yet, so the
-    // cards don't open anything; add `link` + `linkLabel` when it is, and the hover pill and the link appear.
+    // An independent concept: the team is me, with the `solo` line under it. The prototype isn't hosted yet, so the cards
+    // don't open anything and show no hover pill (`pill: false`); when it is, swap that for `link` + `linkLabel`.
     comingSoon: true,
-    statusLabel: 'Concept',
-    kind: 'Independent concept',
+    pill: false,
     solo: 'I designed and built Nexaero independently, from the brand identity and cabin environment to the working prototype.',
     description:
       'Nexaero is a conceptual in-flight entertainment experience built around making the journey feel more personal and intuitive. It greets passengers by name, recommends films they can finish before landing, and shifts the experience from tracking the flight to discovering the destination ahead.',
     roles: ['Product Design', '3D Design', 'Brand Identity', 'Interaction Design', 'Prototyping'],
-    team: [],
+    team: [{ name: 'Yahaya Muhammad', role: 'Product Designer' }],
     // `{ video, wide }`: the prototype recorded on the seatback, across two columns. `{ snippet }`: single pieces of its
     // interface, live in code (components/nexaero). Order is tuned for the masonry: a wide card sits under the taller of
     // its two columns, so the cards before it are sized to end level.
@@ -41,8 +40,7 @@ const allProjects = [
   },
   {
     name: 'Kiko',
-    // A side project, not client work: the third info block reads "Side
-    // project" (from `kind`) with the `solo` line in place of a team list.
+    // A side project, not client work: the team is me, with the `solo` line under it.
     // Case study parked for now (same pattern as Groq/Waffle): the card shows
     // the strip + info but the drawer stays closed. Remove `comingSoon` to
     // take the written-up `sections` below live.
@@ -50,12 +48,11 @@ const allProjects = [
     // the written case study is still parked, so the card opens Kiko's website
     link: 'https://trykiko.app',
     linkLabel: 'Visit Kiko',
-    kind: 'Side project',
     solo: 'I made Kiko on my own through 2026, from the character and the brand to the code it runs on. It ships as an installable web app and is currently on version 1.6.',
     description:
       'A playful Arabic letters and numbers app for Muslim children aged 4 to 7. Kiko, a little character with its own voice, guides every step, because the children using it cannot read yet.',
     roles: ['Product Design', 'Character & Brand', 'Front-End Engineering', 'Voice & Sound Design'],
-    team: [],
+    team: [{ name: 'Yahaya Muhammad', role: 'Product Designer' }],
     // Flat array drives the masonry on the works page. Strings are images;
     // `{ phone, caption }` is a phone mockup built in code (PhoneTile) with a
     // silent looping recording of the real v1.6 app (or a still) on its

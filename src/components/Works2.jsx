@@ -10,7 +10,7 @@ import { projects } from '../data.js'
 const ProjectDrawer = lazy(() => import('./ProjectDrawer.jsx'))
 
 const Project = memo(function Project({ project, onOpen }) {
-  const { name, description, roles, team, images, comingSoon, statusLabel, kind, solo, link, linkLabel } = project
+  const { name, description, roles, team, images, comingSoon, statusLabel, pill = true, solo, link, linkLabel } = project
   // Parked projects carry their own label (Rednoxx is actively being written
   // up, the rest are queued), so the hover pill reads that word.
   const parkedLabel = statusLabel || 'Coming Soon'
@@ -61,7 +61,7 @@ const Project = memo(function Project({ project, onOpen }) {
   useMasonry(gridRef, hasWide)
 
   const renderTile = (src, i) => {
-    const snip = !!src?.snippet
+    const noPill = !pill || !!src?.snippet
     return (
       <div
         // entries are image/video paths, or { phone } / { tablet } / { video } / { snippet } / { image } objects
@@ -72,13 +72,13 @@ const Project = memo(function Project({ project, onOpen }) {
         data-reveal-card
       >
         <figure
-          className={`project__tile${snip ? ' project__tile--nopill' : ''}`}
+          className={`project__tile${noPill ? ' project__tile--nopill' : ''}`}
           onClick={openDrawer}
           // Kiko's animated snippet tiles keep the cursor pill off, so it
           // never sits on top of what's moving in them
-          onPointerEnter={snip ? undefined : onImageEnter}
-          onPointerMove={snip ? undefined : onImageMove}
-          onPointerLeave={snip ? undefined : onImageLeave}
+          onPointerEnter={noPill ? undefined : onImageEnter}
+          onPointerMove={noPill ? undefined : onImageMove}
+          onPointerLeave={noPill ? undefined : onImageLeave}
         >
           <ProjectMedia
             src={src}
@@ -125,25 +125,18 @@ const Project = memo(function Project({ project, onOpen }) {
             ))}
           </ul>
         </div>
-        {team.length ? (
-          <div className="info-block">
-            <span className="info-block__label">Team</span>
-            <ul className="info-block__list">
-              {team.map((t) => (
-                <li key={t.name}>
-                  {t.name} ({t.role})
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          // Solo side projects (Kiko) have no team: the block is labelled with
-          // the project's `kind` and carries its `solo` line instead.
-          <div className="info-block">
-            <span className="info-block__label">{kind || 'Team'}</span>
-            <p className="info-block__text">{solo}</p>
-          </div>
-        )}
+        <div className="info-block">
+          <span className="info-block__label">Team</span>
+          <ul className="info-block__list">
+            {team.map((t) => (
+              <li key={t.name}>
+                {t.name} ({t.role})
+              </li>
+            ))}
+          </ul>
+          {/* projects I made on my own (Nexaero, Kiko) say so under my name */}
+          {solo && <p className="info-block__text">{solo}</p>}
+        </div>
       </div>
 
       <span

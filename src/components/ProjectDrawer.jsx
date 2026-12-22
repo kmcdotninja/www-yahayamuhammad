@@ -228,21 +228,16 @@ export default function ProjectDrawer({
               </div>
               <div className="pd__meta-block">
                 <span className="pd__meta-label">
-                  {project.team.length ? 'Team' : project.kind || 'Team'}
+                  Team
                 </span>
-                {project.team.length ? (
-                  <ul className="pd__meta-list">
-                    {project.team.map((t) => (
-                      <li key={t.name}>
-                        {t.name} ({t.role})
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <ul className="pd__meta-list">
-                    <li>{project.solo}</li>
-                  </ul>
-                )}
+                <ul className="pd__meta-list">
+                  {project.team.map((t) => (
+                    <li key={t.name}>
+                      {t.name} ({t.role})
+                    </li>
+                  ))}
+                  {project.solo && <li>{project.solo}</li>}
+                </ul>
               </div>
             </div>
 

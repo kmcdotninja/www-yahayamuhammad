@@ -52,8 +52,8 @@ function projectChunks() {
 
   projects.forEach((p) => {
     const roles = listify(p.roles || [])
-    const team = (p.team || []).map((t) => `${t.name} (${t.role})`)
-    const status = p.comingSoon
+    const team = (p.team || []).filter((t) => t.name !== 'Yahaya Muhammad').map((t) => `${t.name} (${t.role})`)
+    const status = p.pill === false ? '' : p.comingSoon
       ? `The full case study is still being written up, so on the site it shows as ${(p.statusLabel || 'Coming Soon').toLowerCase()}.`
       : 'You can open the full case study from the work section on the home page.'
 
@@ -65,6 +65,7 @@ function projectChunks() {
         p.description,
         roles && `My role covered ${roles}.`,
         team.length > 0 && `I built it with ${listify(team)}.`,
+        p.solo,
         status,
       ]
         .filter(Boolean)
