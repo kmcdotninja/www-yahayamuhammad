@@ -7,6 +7,19 @@ const ICONS = [['plane-3d', 66, 19, 72], ['globe', 181, 19, 76], ['pin-3d', 300,
 // the place card's cities, in the order they are swiped (photos: Unsplash)
 const CITIES = [['london', 'London'], ['tokyo', 'Tokyo'], ['cape-town', 'Cape Town'], ['new-york', 'New York'], ['singapore', 'Singapore'], ['istanbul', 'Istanbul'], ['rio', 'Rio de Janeiro']]
 
+const passCard = (ticket) => (
+  <div className="nx__piece nx-pass nx__cut">
+    <div className="hero"><Img src="glow.webp" className="glow" />{ticket}</div>
+    <p className="k">NX 017 · Doha to London</p><p className="t">Your boarding pass</p><div className="x"><Img src="close.svg" /></div>
+    <p className="s">Seat</p><p className="n">18A</p>
+    <dl>
+      <div><dt>Passenger</dt><dd>Sami<br />Haddad</dd></div><div><dt>Flight</dt><dd>NX 017</dd></div>
+      <div><dt>Date</dt><dd>18 Dec</dd></div><div><dt>Lands in London</dt><dd>09:30</dd></div>
+    </dl>
+    <Img src="qr.png" className="qr" /><p className="scan">Scan to keep<br />it on your phone</p>
+  </div>
+)
+
 // `ratio` reserves the card's height; `fill` is how much of the card's width the piece takes; `w` is the piece's width.
 // `full`: the piece fills its card, edge to edge (its `.nx--full` styles), while on the board it keeps its own size.
 export const PIECES = {
@@ -135,18 +148,9 @@ export const BOARD_PIECES = {
       <p className="words"><Words>We will be coming through the cabin shortly. You can also order from</Words><br /><Words>the Catering page at any time.</Words></p>
     </div>
   ),
-  pass: (
-    <div className="nx__piece nx-pass nx__cut">
-      <div className="hero"><Img src="glow.webp" className="glow" /><Img src="ticket.webp" className="ticket" /></div>
-      <p className="k">NX 017 · Doha to London</p><p className="t">Your boarding pass</p><div className="x"><Img src="close.svg" /></div>
-      <p className="s">Seat</p><p className="n">18A</p>
-      <dl>
-        <div><dt>Passenger</dt><dd>Sami<br />Haddad</dd></div><div><dt>Flight</dt><dd>NX 017</dd></div>
-        <div><dt>Date</dt><dd>18 Dec</dd></div><div><dt>Lands in London</dt><dd>09:30</dd></div>
-      </dl>
-      <Img src="qr.png" className="qr" /><p className="scan">Scan to keep<br />it on your phone</p>
-    </div>
-  ),
+  pass: passCard(<Img src="ticket.webp" className="ticket" />),
+  // the one the camera visits: a ticket with a back, that can turn round
+  passTurn: passCard(<div className="nx-turn"><div><div className="all"><i /><i /><div><i /><i /></div></div></div></div>),
   qr: <div className="nx__piece nx-qr"><Img src="qr.png" /></div>,
   food: <div className="nx__piece nx-food"><Img src="meal.webp" /><p>Food and drink</p><p className="open">Open now</p></div>,
   dish: <div className="nx__piece nx-dish"><Img src="dish.webp" className="photo" /><div className="nx__pill"><i className="nx__swap">Choose</i></div></div>,

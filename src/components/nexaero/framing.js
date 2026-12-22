@@ -13,6 +13,7 @@ export const frameUp = (cards, { x, y, k }, W, H, { still = false } = {}) => {
   const near = Math.min(W, H) * 0.075
   let best, least = Infinity
   for (const zoom of ZOOMS) for (const ax of still ? [0] : ASIDE) for (const ay of still ? [0] : ASIDE) {
+    if (still && zoom > 1.001) continue // sized to fit already: it may step back, never in
     const K = k * zoom, X = x + (ax * W) / K, Y = y + (ay * H) / K
     let cost = Math.abs(zoom - 1) * 0.5 + (Math.abs(ax) + Math.abs(ay)) * 3
     for (const [cx, cy, cw, ch] of cards) {

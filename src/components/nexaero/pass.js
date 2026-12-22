@@ -93,3 +93,12 @@ export const passOn = (host, { kind, from, art, strip = 200, onHome }) => {
     drop,
   }
 }
+
+// The boarding pass card's ticket turns right round when the camera arrives: over to its back, long enough to read, and
+// on to the front again. `shade` is the dark patch under it, which narrows as the ticket goes edge on.
+export const TURN = 3000
+export const turnOver = (ticket, shade) => {
+  const at = Array.from({ length: 91 }, (_, i) => { const s = (i / 90) * (TURN / 1000); return 180 * (ease(0, 1.3, s) + ease(1.55, 3, s)) })
+  ticket.animate(at.map((a) => ({ transform: `rotateY(${-a}deg)` })), TURN)
+  shade?.animate(at.map((a) => ({ transform: `scaleX(${0.3 + 0.7 * Math.abs(Math.cos((a * Math.PI) / 180))})` })), TURN)
+}

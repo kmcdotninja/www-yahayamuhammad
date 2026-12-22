@@ -184,6 +184,14 @@
 .works--grid .project__tile .nx-pass .glow { left: 113.9px; top: 254.4px; width: 518.6px; }
 .works--grid .project__tile .nx-pass .ticket { left: 0; top: 0; width: 100%; animation: nx-float 6s ease-in-out infinite alternate; }
 @keyframes nx-float { from { transform: perspective(1400px) rotateX(-3deg) rotateY(-7deg) translateY(3px); } to { transform: perspective(1400px) rotateX(3deg) rotateY(7deg) translateY(-5px); } }
+/* the ticket that turns: laid out three times larger and scaled down, so it stays sharp as it moves; it rests as it was drawn */
+.nx-turn { position: absolute; left: 124px; top: 104.7px; width: 1518px; height: 613px; transform: scale(0.33333); transform-origin: 0 0; perspective: 4200px; }
+.nx-turn div { position: absolute; inset: 0; transform-style: preserve-3d; } .nx-turn > div { animation: nx-sway 6s ease-in-out infinite alternate; }
+.nx-turn i { position: absolute; inset: 0 29.167% 0 0; background: url(/projects/nexaero/turn-main.webp) 0 0 / 100% 100% no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.nx-turn i + i { background-image: url(/projects/nexaero/turn-main-back.webp); transform: rotateY(180deg); }
+.nx-turn .all div { left: 70.833%; transform-origin: 0 50%; transform: rotateY(-9deg); }
+.nx-turn .all div i { inset: 0; background-image: url(/projects/nexaero/turn-stub.webp); } .nx-turn .all div i + i { background-image: url(/projects/nexaero/turn-stub-back.webp); }
+@keyframes nx-sway { from { transform: rotateX(-7deg) rotateY(-5deg) translateY(9px); } to { transform: rotateX(-2deg) rotateY(5deg) translateY(-15px); } }
 .nx-pass p { position: absolute; } .nx-pass .k { left: 27.4px; top: 19.8px; font-size: 12.95px; line-height: 17.5px; color: rgb(255 255 255 / 0.86); }
 .nx-pass .t { left: 27.4px; top: 41.8px; font-size: 30.5px; font-weight: 400; line-height: 31.7px; letter-spacing: -0.035em; color: #fff; }
 .nx-pass .x { position: absolute; left: 699.2px; top: 13.7px; width: 33.5px; height: 33.5px; border-radius: 50%; background: #2a2725; }

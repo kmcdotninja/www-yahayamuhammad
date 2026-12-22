@@ -18,9 +18,10 @@ const COLUMNS = [
   { w: 746.5, rows: [[505.8, ['pass', 0, 0]], [208.7, ['map', 0, 0], ['station', 473.7, 0], ['heathrow', 473.7, 85.9], ['save', 473.7, 171.9]], [202, ['spiderman', 0, 0], ['odyssey', 381.3, 0]]] },
 ]
 // the camera's stops: piece, its size, its name
-const STOPS = [['film', 343, 190, 'Film card'], ['crew2', 492, 140, 'Announcement'], ['window', 234, 308, 'Window'], ['pass', 746, 506, 'Boarding pass'], ['save', 273, 37, 'Save button'], ['map', 464, 209, 'Map'], ['flight', 233, 403, 'Flight details'], ['next', 246, 81, 'Up next'], ['place', 343, 267, 'Place card'], ['dish', 167, 208, 'Meal card'], ['chip', 181, 35, 'Trip status']]
+const STOPS = [['film', 343, 190, 'Film card'], ['chip', 181, 35, 'Trip status'], ['crew2', 492, 140, 'Announcement'], ['window', 234, 308, 'Window'], ['pass', 746, 506, 'Boarding pass'], ['save', 273, 37, 'Save button'], ['map', 464, 209, 'Map'], ['flight', 233, 403, 'Flight details'], ['next', 246, 81, 'Up next'], ['place', 343, 267, 'Place card'], ['dish', 167, 208, 'Meal card']]
+const STAY = { chip: 5800, pass: 3500 } // time for the pass to print, be read and go back, or to turn right round
 const OPENING = [420, 400, 1.05]
-const LIFE_OF = { film: 'film', window: 'window', dish: 'dish', place: 'place', crew2: 'crew', save: 'save', map: 'map', next: 'next', chip: 'chip' }
+const LIFE_OF = { film: 'film', window: 'window', dish: 'dish', place: 'place', crew2: 'crew', save: 'save', map: 'map', next: 'next', pass: 'pass', chip: 'chip' }
 
 // lay the pieces out once, then repeat each column up and down, and the three left and right, so no view has an edge
 const AT = {}
@@ -48,7 +49,7 @@ const COPIES = []
 const Pieces = memo(function Pieces() {
   return (
     <>
-      {Object.entries(AT).map(([name, [left, top]]) => <div key={name} data-piece={name} className="nx-board__at" style={{ left, top }}>{bodyOf(name)}</div>)}
+      {Object.entries(AT).map(([name, [left, top]]) => <div key={name} data-piece={name} className="nx-board__at" style={{ left, top }}>{bodyOf(name === 'pass' ? 'passTurn' : name)}</div>)}
       {COPIES.map(([name, left, top]) => <div key={`${name} ${left} ${top}`} className="nx-board__at" style={{ left, top }}>{bodyOf(name)}</div>)}
     </>
   )
@@ -67,8 +68,8 @@ export default function NexaeroBoard() {
     let [x, y, k] = OPENING
     k *= base
     if (view.current) {
-      const [name, w, h, , dy = 0] = view.current
-      k = Math.min((W * 0.72) / w, (H * 0.6) / h, base * 1.75); x = AT[name][0] + w / 2; y = AT[name][1] + h / 2 + dy
+      const [name, w, h, , dy = 0, wide = 0] = view.current
+      k = Math.min((W * 0.72) / w, (H * 0.6) / h, base * 1.75, wide ? (W * 0.8) / wide : Infinity); x = AT[name][0] + w / 2; y = AT[name][1] + h / 2 + dy
     }
     cards.current ||= [...worldRef.current.querySelectorAll('.nx-board__at')].map((el) => [el.offsetLeft, el.offsetTop, el.firstElementChild.offsetWidth, el.firstElementChild.offsetHeight])
     ;({ x, y, k } = frameUp(cards.current, { x, y, k }, W, H, { still: view.current?.length > 4 }))
@@ -87,9 +88,9 @@ export default function NexaeroBoard() {
     let live = true
     const wait = (ms) => new Promise((ok) => { setTimeout(() => live && ok(), ms) })
     const cue = {}
-    // the pass takes the middle of the view while it is out: the chip hands the camera on, `down` below its own middle
-    world.querySelector('[data-piece="chip"]').firstElementChild.nxLook = (down) => {
-      view.current = ['chip', 181, 35, 'Trip status', down]; world.classList.add('fly', 'fly--soon'); frame()
+    // the pass takes the middle of the view while it is out: the chip hands the camera on, `down` below its own middle, with room for a pass `wide`
+    world.querySelector('[data-piece="chip"]').firstElementChild.nxLook = (down, wide) => {
+      view.current = ['chip', 181, 35, 'Trip status', down, wide]; world.classList.add('fly', 'fly--soon'); frame()
     }
     tellTime(world)
     const ticking = setInterval(() => tellTime(world), 200)
@@ -115,7 +116,7 @@ export default function NexaeroBoard() {
         await wait(1100)
         Object.assign(corners.style, { left: `${AT[name][0] - pad}px`, top: `${AT[name][1] - pad}px`, width: `${w + pad * 2}px`, height: `${h + pad * 2}px` })
         corners.querySelector('span').textContent = title; corners.classList.add('show'); cue[name]?.()
-        await wait(name === 'chip' ? 5800 : 2900) // the pass needs time to print, be read and go back
+        await wait(STAY[name] || 2900)
       }
     })()
 

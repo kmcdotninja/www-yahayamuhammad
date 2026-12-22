@@ -1,7 +1,7 @@
 // What each Nexaero piece does while it is on screen, over and over. A life gets `at` (find an element in the piece),
 // the piece itself, its finger, `wait`, and `rest` (a wait the board can cut short when its camera arrives); when the card leaves the screen `wait` stops resolving, so the life ends there.
 import { MEALS, POSTERS, dockOn } from './dock.js'
-import { passOn } from './pass.js'
+import { TURN, passOn, turnOver } from './pass.js'
 
 const wordsOf = (piece) => [...piece.querySelectorAll('.words span')]
 
@@ -63,7 +63,7 @@ const showPass = (piece, on, still) => {
   if (!on) { piece.closest('.nx-board__world, .nx')?.classList.remove('is-lit'); pass(piece).close(still); return }
   const board = piece.closest('.nx-board'), room = board && board.clientWidth / (piece.getBoundingClientRect().width / piece.offsetWidth)
   const w = board ? Math.min(440, room * 0.78) : 208, down = 72 + w * 0.202 // the pass's middle, below the slot
-  away(piece, true); if (board) piece.nxLook(down - 17.3)
+  away(piece, true); if (board) piece.nxLook(down - 17.3, w)
   pass(piece).open(board ? { x: 90.3, y: down, w } : { x: 90.3, y: 17.3, w }, still)
 }
 const MINE = 9000 // how long a pass someone opened themselves stays theirs
@@ -136,6 +136,11 @@ export const LIVES = {
       now.classList.replace('now', 'was'); next.classList.add('now')
       await wait(380); finger.hide(); await rest(2800)
     },
+  },
+  // when the camera arrives, the boarding pass turns right round
+  pass: {
+    rest: (at, piece) => piece.querySelectorAll('.all, .glow').forEach((el) => el.getAnimations().forEach((a) => { if (!(a instanceof CSSAnimation)) a.cancel() })),
+    live: async ({ at, wait, rest }) => { await rest(2e9); turnOver(at('.all'), at('.glow')); await wait(TURN) },
   },
   crew: {
     rest: (at, piece) => { piece.classList.remove('is-on'); wordsOf(piece).forEach((w) => w.classList.remove('said')) },
