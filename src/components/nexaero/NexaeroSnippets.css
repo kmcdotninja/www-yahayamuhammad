@@ -1,0 +1,196 @@
+/* Nexaero's cards: one piece of the seatback interface on each, live. The pieces are the ones in Nexaero's Figma file,
+   at their Figma sizes (px); --k scales a piece to its card (set by NexaeroSnippets.jsx from the card's width), so the
+   sizes below never need a breakpoint. The card surfaces are flat, fixed "objects" like the phone panels. */
+@font-face { font-family: 'Neue Montreal'; src: url('/fonts/neue-montreal/neue-montreal-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Neue Montreal'; src: url('/fonts/neue-montreal/neue-montreal-medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+.nx { --ember: #ff5b1f; position: relative; width: 100%; overflow: hidden; background: #ece6de; color: #f4f3f1; font-family: 'Neue Montreal', var(--sans); font-weight: 500; line-height: 1.35; text-align: left; user-select: none; }
+.nx--ember { background: var(--ember); }
+.nx--dark { background: #171412; }
+.nx--icons { background: #262425; }
+.nx__stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(var(--k, 1)); }
+.nx p { margin: 0; white-space: nowrap; letter-spacing: normal; }
+.nx i { font-style: normal; }
+.works--grid .project__tile .nx img, .works--grid .project__tile .nx video { position: absolute; width: auto; height: auto; max-width: none; }
+.works--grid .project__tile .nx .nx__logo { inset: 0; margin: auto; width: 58%; filter: invert(1) brightness(2); }
+.nx__piece { position: relative; }
+.nx .nx__pill { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 99px; background: #fff; color: #111; white-space: nowrap; transition: scale 160ms ease, background 260ms ease, color 260ms ease; }
+.nx .is-down { scale: 0.95; }
+.works--grid .project__tile .nx .nx__pill img { position: static; flex: none; }
+.nx__swap { display: inline-block; }
+/* a rolling digit (lives.js roll); masked only while it turns, so digits fade at the top and bottom of their slot */
+.nx .nx__digit { position: relative; display: inline-block; white-space: pre; color: inherit; } .nx .nx__digit > span { display: inline-block; color: inherit; }
+.nx .nx__digit > .was { position: absolute; left: 0; top: 0; }
+.nx .nx__digit.rolling { -webkit-mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+/* cuts a piece with moving parts by a real mask: Chrome drops a nested rounded clip while its parts move */
+.nx__cut { overflow: hidden; -webkit-mask: var(--pane) 0 0 / 100% 100% no-repeat; mask: var(--pane) 0 0 / 100% 100% no-repeat; }
+.nx-window .glass { --pane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 171.7 246.1' preserveAspectRatio='none'%3E%3Crect width='171.7' height='246.1' rx='85.8'/%3E%3C/svg%3E"); }
+.nx-place { --pane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 343.4 267' preserveAspectRatio='none'%3E%3Crect width='343.4' height='267' rx='17.2'/%3E%3C/svg%3E"); }
+.nx-place--big { --pane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 492.2 277' preserveAspectRatio='none'%3E%3Crect width='492.2' height='277' rx='17.2'/%3E%3C/svg%3E"); }
+.nx-film { --pane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 343.4 190' preserveAspectRatio='none'%3E%3Crect width='343.4' height='190' rx='16'/%3E%3C/svg%3E"); }
+.nx-film--short { --pane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 365.2 202' preserveAspectRatio='none'%3E%3Crect width='365.2' height='202' rx='16'/%3E%3C/svg%3E"); }
+.nx-pass { --pane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 746.5 505.8' preserveAspectRatio='none'%3E%3Crect width='746.5' height='505.8' rx='21.3'/%3E%3C/svg%3E"); }
+.nx-map { --pane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 463.8 208.7' preserveAspectRatio='none'%3E%3Crect width='463.8' height='208.7' rx='12.3'/%3E%3C/svg%3E"); }
+
+/* up next */
+.nx-next { width: 246.1px; height: 80.7px; border-radius: 11.4px; background: #141211; font-size: 8.58px; }
+.nx-next .art { position: absolute; left: 6.9px; top: 8px; width: 73.3px; height: 64.7px; border-radius: 5.7px; background: #000; --pane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 73.3 64.7' preserveAspectRatio='none'%3E%3Crect width='73.3' height='64.7' rx='5.7'/%3E%3C/svg%3E"); }
+.works--grid .project__tile .nx-next .art img { inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translateY(101%) scale(1.12); transition: transform 900ms cubic-bezier(0.6, 0, 0.1, 1), opacity 900ms ease; }
+.works--grid .project__tile .nx-next .art img.now { z-index: 1; transform: none; } .works--grid .project__tile .nx-next .art img.was { transform: translateY(-38%); opacity: 0.4; }
+.nx-next p { position: absolute; left: 87px; line-height: 11.6px; opacity: 0.88; } .nx-next .count { font-variant-numeric: tabular-nums; }
+.nx-next .title p { opacity: 0; transform: translateY(12px); transition: inherit; }
+.nx-next .title { transition: opacity 560ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 560ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.nx-next .title.now p { opacity: 1; transform: none; transition-delay: 300ms; } .nx-next .title.now .meta { opacity: 0.88; transition-delay: 370ms; }
+.nx-next .title.was p { transform: translateY(-10px); transition-duration: 300ms; }
+.nx-next .name { top: 18.3px; font-size: 10.87px; line-height: 14.7px; } .nx-next .meta { top: 62.4px; }
+.nx-next .nx__pill { left: 173.2px; top: 26.6px; width: 60.3px; height: 27.5px; gap: 6.6px; font-size: 9.73px; }
+.nx-next .ring { position: absolute; left: 169.2px; top: 22.6px; width: 68.3px; height: 35.5px; fill: none; stroke: var(--ember); stroke-width: 1.6; stroke-linecap: butt; }
+.nx-next .ring rect { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* the film card */
+.nx-film { width: 343.4px; height: 190px; border-radius: 16px; background: #171413; color: #fff; font-size: 8.58px; }
+.works--grid .project__tile .nx .nx-film > video { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nx-film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 6 4 / 0.82), rgb(10 6 4 / 0.15) 55%, transparent 80%); transition: opacity 500ms ease; }
+.nx-film .copy { position: absolute; z-index: 1; left: 13.7px; bottom: 13.7px; height: 85.9px; line-height: 11.6px; transition: opacity 400ms ease, transform 500ms ease; }
+.nx-film .name { margin: 2.3px 0; font-size: 27.47px; font-weight: 400; line-height: 27.5px; letter-spacing: -0.035em; }
+.nx-film .nx__pill { left: 0; top: 62.1px; width: 52.3px; height: 23.8px; gap: 6.5px; font-size: 9.16px; }
+.nx-film .line { position: absolute; z-index: 1; left: 13.7px; right: 13.7px; bottom: 13px; height: 3px; border-radius: 9px; overflow: hidden; background: rgb(255 255 255 / 0.28); opacity: 0; transition: opacity 400ms ease; }
+.nx-film .line i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0.02); }
+.nx-film.is-on .copy { opacity: 0; transform: translateY(6px); } .nx-film.is-on::after { opacity: 0.35; } .nx-film.is-on .line { opacity: 1; }
+
+/* flight details */
+.nx-flight { width: 233.5px; height: 403.1px; border-radius: 17.2px; background: #1a1817; font-size: 9.22px; line-height: 12.4px; color: #a8a29c; }
+.nx-flight > * { position: absolute; left: 14.7px; }
+.nx-flight .x { left: 204px; top: 7.4px; width: 22.1px; height: 22.1px; border-radius: 50%; background: #2a2725; }
+.works--grid .project__tile .nx-flight .x img { left: 8.15px; top: 8.15px; width: 5.8px; }
+.nx-flight .tag { top: 37px; height: 19.8px; padding: 3.7px 8.6px; border-radius: 99px; background: rgb(255 91 31 / 0.16); color: #ff9a6b; }
+.nx-flight .hero { top: 82.8px; font-size: 34.4px; font-weight: 400; line-height: 34.4px; letter-spacing: -0.04em; color: #f4f3f1; font-variant-numeric: tabular-nums; }
+/* the way flown and the plane at its head; --at (0 to 1, lives.js tellTime) moves both */
+.nx-flight .way { --at: 0.521; z-index: 1; top: 125.8px; width: 204px; height: 3.7px; }
+.nx-flight .way i, .nx-flight .plane { transition: transform 2400ms linear; }
+.nx-flight .glow { position: absolute; inset: 0; border-radius: 9px; box-shadow: 0 0 12.7px rgb(255 91 31 / 0.6); transform-origin: 0 50%; transform: scaleX(var(--at)); }
+.nx-flight .plane { position: absolute; left: -18px; top: -16.1px; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle closest-side, rgb(255 91 31 / 0.45), rgb(255 91 31 / 0) 96%); transform: translateX(calc(204px * var(--at))); }
+.nx-flight .plane svg { position: absolute; left: 6.4px; top: 6.4px; width: 23.2px; height: 23.2px; overflow: visible; fill: #fff; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.5)); }
+.nx-flight .line { position: relative; width: 204px; height: 3.7px; border-radius: 9px; overflow: hidden; background: #fff; }
+.nx-flight .line i { display: block; height: 100%; background: linear-gradient(90deg, #ffb347, #ff5b1f); transform-origin: 0 50%; transform: scaleX(var(--at)); }
+.nx-flight .cell { width: 98.3px; padding-top: 8px; border-top: 0.6px solid #2b2826; }
+.nx-flight .cell b { display: block; padding-top: 2.4px; font-size: 14.75px; font-weight: 500; line-height: 19.9px; letter-spacing: -0.02em; color: #f4f3f1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nx-flight .cell small { font-size: 9.22px; letter-spacing: 0; color: #a8a29c; }
+.nx-flight .r { left: 120.4px; }
+.nx-flight .below { width: 204px; color: #ff9a6b; } .nx-flight .below b { font-size: 20.9px; line-height: 28.2px; letter-spacing: -0.03em; }
+
+/* the window */
+.nx-window { width: 233.5px; height: 307.9px; border-radius: 117px; background: linear-gradient(154deg, #fff6ef 8%, #f3e4d8 54%, #e2cbb9 92%); }
+.nx-window div { position: absolute; border-radius: 99px; }
+.nx-window .r1 { inset: 19.5px; background: linear-gradient(-27deg, #fffaf5 8%, #efdfd2 58%, #d8c1ae 92%); box-shadow: inset 0 1.7px 5.7px rgb(0 0 0 / 0.12), 0 0.6px 0 #fff; }
+.nx-window .r2 { inset: 27.5px; background: linear-gradient(153deg, #d7bfac 8%, #fbf3ec 92%); }
+.nx-window .glass { inset: 30.9px; border-radius: 85.8px; background: #8fb0d4; isolation: isolate; }
+.works--grid .project__tile .nx-window .glass img { left: -21.7px; top: -19.7px; width: 203px; height: 291px; object-fit: cover; animation: nx-drift 16s ease-in-out infinite alternate; }
+.nx-window .shine { inset: 0; border-radius: inherit; background: linear-gradient(108deg, rgb(255 255 255 / 0.22) 8%, transparent 37.5%, transparent 66.6%, rgb(255 255 255 / 0) 66.6%, rgb(255 255 255 / 0.08) 92%); box-shadow: inset 0 0 17px rgb(0 0 0 / 0.35); }
+.nx-window .shade { inset: 0; border-radius: 0; background: linear-gradient(#ece7e1, #e0d9d1 92%, #cfc7be); box-shadow: 0 3.4px 8px rgb(0 0 0 / 0.25); transform: translateY(-142.7px); transition: transform 1100ms cubic-bezier(0.5, 0, 0.2, 1); }
+.nx-window .shade i { position: absolute; left: 70.4px; bottom: 5.7px; width: 30.9px; height: 5.7px; border-radius: 3.4px; background: #c9c0b6; box-shadow: inset 0 1.1px 1.7px rgb(0 0 0 / 0.2); }
+@keyframes nx-drift { from { transform: scale(1); } to { transform: scale(1.09) translate(3px, -5px); } }
+
+/* a meal */
+.nx-dish { width: 167.1px; height: 208.3px; }
+.works--grid .project__tile .nx-dish .photo { left: 0; top: 0; width: 167.1px; height: 167.1px; border-radius: 16px; object-fit: cover; }
+.nx-dish .nx__pill { left: 0; top: 180.8px; width: 100%; height: 27.5px; background: #1a1817; color: #f4f3f1; font-size: 9.16px; }
+.nx-dish.is-on .nx__pill { background: var(--ember); color: #1a1009; }
+
+/* a place */
+.nx-place { width: 343.4px; height: 267px; border-radius: 17.2px; color: #fff; }
+.nx-place div { position: absolute; inset: 0; transform: translateX(100%); transition: transform 900ms cubic-bezier(0.6, 0, 0.15, 1); }
+.nx-place div.now { z-index: 1; transform: none; } .nx-place div.was { transform: translateX(-30%); }
+.works--grid .project__tile .nx-place img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nx-place p { position: absolute; left: 17.7px; top: 18.4px; font-size: 54.9px; font-weight: 400; line-height: 50.5px; letter-spacing: -0.055em; }
+
+/* the trip status in the header */
+.nx-chip { width: 180.6px; height: 34.5px; border-radius: 99px; background: #1a1817; font-size: 11.5px; line-height: 15.5px; }
+.nx-chip svg { position: absolute; left: 5.8px; top: 5.8px; width: 23px; height: 23px; fill: none; stroke: #f4f3f1; stroke-width: 2.56; }
+.nx-chip svg :last-child { stroke: var(--ember); stroke-linecap: round; transition: stroke-dashoffset 2400ms linear; }
+.nx-chip p { position: absolute; left: 34.5px; top: 9.5px; color: #cdc8c2; font-variant-numeric: tabular-nums; } .nx-chip p span { color: #f4f3f1; }
+.nx-chip .seat { position: absolute; left: 119.5px; top: 0; width: 61.1px; height: 100%; transition: scale 160ms ease; } .nx-chip .seat::before { content: ''; position: absolute; left: 0; top: 10.3px; width: 0.7px; height: 13.8px; background: rgb(244 243 241 / 0.14); }
+.works--grid .project__tile .nx-chip .seat img { left: 11.3px; top: 13.1px; width: 12px; } .nx-chip .seat p { left: 29.4px; color: #f4f3f1; }
+
+/* the captain */
+.nx-crew { width: 492.2px; height: 140.3px; border-radius: 18.3px; background: #1d1a18; }
+.nx-crew .bars { position: absolute; left: 22.9px; top: 19.2px; height: 11.4px; display: flex; align-items: center; gap: 1.7px; } .nx-crew .bars i { width: 2.3px; height: 100%; border-radius: 2px; background: var(--ember); animation: nx-talk 900ms ease-in-out infinite alternate; }
+.nx-crew .bars i:nth-child(1) { animation-delay: -200ms; } .nx-crew .bars i:nth-child(2) { animation-delay: -700ms; } .nx-crew .bars i:nth-child(3) { animation-delay: -450ms; } .nx-crew .bars i:nth-child(4) { animation-delay: -1100ms; }
+@keyframes nx-talk { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+.nx-crew p { position: absolute; } .nx-crew .who { left: 48.1px; top: 18.3px; font-size: 9.73px; line-height: 13.1px; color: #ff9a6b; }
+.works--grid .project__tile .nx-crew img { left: 22.9px; top: 45.2px; width: 54.9px; }
+.nx-crew .say { left: 93.9px; top: 45.2px; font-size: 25.2px; font-weight: 400; line-height: 26.4px; letter-spacing: -0.035em; }
+.nx-crew .words { left: 93.9px; top: 79.6px; font-size: 12.59px; line-height: 18.9px; color: #cfc9c2; }
+.nx-crew .words span { transition: color 260ms ease; } .nx-crew.is-on .words span { color: #7d7771; } .nx-crew.is-on .words span.said { color: #fff; }
+
+/* the map */
+.nx-map { width: 463.8px; height: 208.7px; border-radius: 12.3px; background: #080707; }
+.works--grid .project__tile .nx-map .streets { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nx-map .pin { position: absolute; inset: 0; }
+.nx-map .wave { position: absolute; left: 223.9px; top: 96.4px; width: 16px; height: 16px; box-sizing: border-box; border: 1.2px solid var(--ember); border-radius: 50%; opacity: 0; }
+.nx-map .dot { position: absolute; left: 223.9px; top: 96.4px; width: 16px; height: 16px; box-sizing: border-box; border: 2.5px solid #fff; border-radius: 50%; background: var(--ember); box-shadow: 0 3.7px 9.8px rgb(0 0 0 / 0.3); }
+.nx-map p { position: absolute; left: 204.3px; top: 117.9px; padding: 2.5px 7.4px; border-radius: 99px; background: #1a1817; font-size: 9.2px; line-height: 12.4px; }
+
+/* save */
+.nx-save { width: 272.8px; height: 36.8px; } .nx-save .nx__pill { inset: 0; gap: 7px; font-size: 12.3px; }
+.nx-save:not(.is-on) .nx__pill { background: #2a2725; color: #f4f3f1; } .nx-save:not(.is-on) img { display: none; }
+
+/* pieces that fill their card (Figma frame 63:17631): no edge of their own, the card is the edge */
+.nx--full .nx__piece { border-radius: 0; -webkit-mask: none; mask: none; }
+.nx--full .nx-film, .nx--full .nx-place { height: 343.4px; }
+.works--grid .project__tile .nx--full .nx-film > video { inset: auto; left: 0; top: 50%; width: 219%; height: auto; transform: translateY(-50%); }
+.nx--full .nx-film .copy { left: 26.2px; bottom: 34.6px; } .nx--full .nx-film .line { left: 26.2px; right: 26.2px; bottom: 34.6px; }
+.works--grid .project__tile .nx--full .nx-place img { height: 105%; }
+.nx--full .nx-map { top: -4.5px; }
+
+/* the 3D icons */
+.nx-icons { width: 442px; height: 249px; }
+
+/* only on the board */
+.nx-pass { width: 746.5px; height: 505.8px; border-radius: 21.3px; background: #161413; }
+.nx-pass .hero { position: absolute; inset: 0 0 140.2px; background: #1c1917; }
+.works--grid .project__tile .nx-pass .glow { left: 113.9px; top: 254.4px; width: 518.6px; }
+.works--grid .project__tile .nx-pass .ticket { left: 0; top: 0; width: 100%; animation: nx-float 6s ease-in-out infinite alternate; }
+@keyframes nx-float { from { transform: perspective(1400px) rotateX(-3deg) rotateY(-7deg) translateY(3px); } to { transform: perspective(1400px) rotateX(3deg) rotateY(7deg) translateY(-5px); } }
+.nx-pass p { position: absolute; } .nx-pass .k { left: 27.4px; top: 19.8px; font-size: 12.95px; line-height: 17.5px; color: rgb(255 255 255 / 0.86); }
+.nx-pass .t { left: 27.4px; top: 41.8px; font-size: 30.5px; font-weight: 400; line-height: 31.7px; letter-spacing: -0.035em; color: #fff; }
+.nx-pass .x { position: absolute; left: 699.2px; top: 13.7px; width: 33.5px; height: 33.5px; border-radius: 50%; background: #2a2725; }
+.works--grid .project__tile .nx-pass .x img { left: 12.2px; top: 12.2px; width: 9px; }
+.nx-pass dl { position: absolute; left: 136.6px; top: 397.2px; margin: 0; display: flex; gap: 27.4px; font-size: 11.4px; line-height: 15.4px; color: #cdc8c2; white-space: nowrap; }
+.nx-pass dd { margin: 3px 0 0; font-size: 18.3px; line-height: 24.7px; letter-spacing: -0.02em; color: #f4f3f1; } .nx-pass dl div:first-child { width: 97.4px; }
+.nx-pass .s { left: 33.5px; top: 398.5px; font-size: 12.95px; line-height: 17.5px; color: #cdc8c2; } .nx-pass .n { left: 33.5px; top: 417.5px; font-size: 48.7px; font-weight: 400; line-height: 46.3px; letter-spacing: -0.05em; color: var(--ember); }
+.works--grid .project__tile .nx-pass .qr { left: 534.5px; top: 386.9px; width: 88.4px; border-radius: 16.3%; } .nx-pass .scan { left: 637px; top: 415.7px; font-size: 11.4px; line-height: 15.4px; color: #cdc8c2; }
+.nx-qr { width: 147.4px; height: 147.4px; } .works--grid .project__tile .nx-qr img { width: 100%; border-radius: 16.3%; }
+.nx-food { width: 180.6px; height: 90.4px; border-radius: 16px; background: #1a1817; font-size: 8.58px; }
+.works--grid .project__tile .nx-food img { left: 137.1px; top: 6.9px; width: 36.6px; } .nx-food p { position: absolute; left: 13.7px; top: 53.1px; line-height: 11.6px; color: #a8a29c; }
+.nx-food .open { top: 65.8px; font-size: 11.45px; font-weight: 400; line-height: 15.5px; letter-spacing: -0.02em; color: #19b97c; }
+.nx-place--big { width: 492.2px; height: 277px; }
+.nx-info { width: 272.8px; height: 78.6px; border-radius: 12.3px; background: #1a1817; font-size: 9.2px; line-height: 12.4px; color: #a8a29c; }
+.works--grid .project__tile .nx-info img { left: 9.8px; top: 17.2px; width: 44.2px; } .nx-info p { position: absolute; left: 63.8px; top: 24.5px; }
+.nx-info p + p { top: 39.4px; font-size: 12.3px; font-weight: 400; line-height: 14.7px; letter-spacing: -0.02em; color: #f4f3f1; } .nx-info--two p { top: 17.1px; } .nx-info--two p + p { top: 32px; }
+.nx-film--short { width: 365.2px; height: 202px; } .nx-film--short .copy { height: 72px; } .nx-film--short .nx__pill { top: 48.2px; }
+.works--grid .project__tile .nx-film .art { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* The board: every piece at once, packed edge to edge without end, and a camera that travels from one to the next
+   (NexaeroBoard.jsx). Its card clips square and paints its corners in the page colour: a rounded clip here would undo
+   the pieces' own (the Chrome bug above). */
+.nx-board { aspect-ratio: 16 / 9; contain: layout paint; }
+.works--grid .project__tile:has(.nx-board, .nx--full) { border-radius: 0; }
+.nx-board::after, .nx--full::after { content: ''; position: absolute; z-index: 1; inset: 0; border-radius: 16px; box-shadow: 0 0 0 12px var(--bg); pointer-events: none; }
+.nx-board__world { position: absolute; left: 0; top: 0; width: 1630px; height: 1000px; transform-origin: 0 0; }
+.nx-board__world.fly { transition: transform 1500ms cubic-bezier(0.65, 0, 0.2, 1); }
+.nx-board__at { position: absolute; }
+.nx-board__corners { position: absolute; z-index: 2; opacity: 0; transition: opacity 260ms ease; --l: 1.4px solid var(--ember); } .nx-board__corners.show { opacity: 1; }
+.nx-board__corners i { position: absolute; width: 14px; height: 14px; }
+.nx-board__corners i:nth-of-type(1) { left: 0; top: 0; border-left: var(--l); border-top: var(--l); } .nx-board__corners i:nth-of-type(2) { right: 0; top: 0; border-right: var(--l); border-top: var(--l); }
+.nx-board__corners i:nth-of-type(3) { left: 0; bottom: 0; border-left: var(--l); border-bottom: var(--l); } .nx-board__corners i:nth-of-type(4) { right: 0; bottom: 0; border-right: var(--l); border-bottom: var(--l); }
+.nx-board__corners span { position: absolute; left: 20px; top: 0; translate: 0 -50%; padding: 0 5px; border-radius: 3px; background: var(--ember); color: #1a1009; font-size: 9px; line-height: 13px; white-space: nowrap; }
+@media (max-width: 900px) { .nx-board { aspect-ratio: 5 / 4; } }
+@media (max-width: 600px) { .nx-board { aspect-ratio: 1; } .nx-board::after, .nx--full::after { border-radius: 14px; } }
+
+/* the finger that uses them */
+.nx__finger { position: absolute; z-index: 3; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: rgb(150 146 142 / 0.42); box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.75), 0 3px 10px rgb(0 0 0 / 0.22); opacity: 0; transition: translate 700ms cubic-bezier(0.5, 0, 0.2, 1), opacity 260ms ease, scale 160ms ease; }
+.nx__finger.show { opacity: 1; } .nx__finger.down { scale: 0.72; }
+
+.nx:not(.is-live) *, .nx:not(.is-live) *::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .nx *, .nx *::after { animation: none !important; transition: none !important; } }

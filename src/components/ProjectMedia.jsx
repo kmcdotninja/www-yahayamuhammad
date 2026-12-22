@@ -4,6 +4,8 @@ import Picture from './Picture.jsx'
 import PhoneTile from './PhoneTile.jsx'
 import TabletTile from './TabletTile.jsx'
 import { NewInKiko, KikoIcon, Peekaboo, ChildCard, KikoTalks } from './kiko/KikoSnippets.jsx'
+import NexaeroBoard from './nexaero/NexaeroBoard.jsx'
+import NexaeroCard from './nexaero/NexaeroSnippets.jsx'
 import { useLazyLoop } from '../hooks/useLazyLoop.js'
 
 // <ProjectMedia> — one entry of a project's `images` / section `images` array.
@@ -58,6 +60,12 @@ export default function ProjectMedia({
         {...{ alt, loading, decoding, fetchPriority, draggable, sizes, className, onLoad }}
       />
     )
+  }
+  // all of Nexaero's pieces on one travelling board
+  if (src && typeof src === 'object' && src.snippet === 'nexaero-board') return <NexaeroBoard />
+  // `{ snippet: 'nexaero-…' }`: one live piece of Nexaero's interface
+  if (src && typeof src === 'object' && src.snippet?.startsWith('nexaero-')) {
+    return <NexaeroCard piece={src.snippet.slice(8)} />
   }
   // `{ snippet }`: one of Kiko's animated tiles, built in code
   if (src && typeof src === 'object' && src.snippet) {

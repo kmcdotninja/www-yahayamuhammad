@@ -2,6 +2,44 @@
 // section and the assistant both read `projects` below) without deleting it.
 const allProjects = [
   {
+    name: 'Nexaero',
+    // An independent concept (Kiko's pattern: no team, the third block is `solo`). The prototype isn't hosted yet, so the
+    // cards don't open anything; add `link` + `linkLabel` when it is, and the hover pill and the link appear.
+    comingSoon: true,
+    statusLabel: 'Concept',
+    kind: 'Independent concept',
+    solo: 'I designed and built Nexaero independently, from the brand identity and cabin environment to the working prototype.',
+    description:
+      'Nexaero is a conceptual in-flight entertainment experience built around making the journey feel more personal and intuitive. It greets passengers by name, recommends films they can finish before landing, and shifts the experience from tracking the flight to discovering the destination ahead.',
+    roles: ['Product Design', '3D Design', 'Brand Identity', 'Interaction Design', 'Prototyping'],
+    team: [],
+    // `{ video, wide }`: the prototype recorded on the seatback, across two columns. `{ snippet }`: single pieces of its
+    // interface, live in code (components/nexaero). Order is tuned for the masonry: a wide card sits under the taller of
+    // its two columns, so the cards before it are sized to end level.
+    images: [
+      { snippet: 'nexaero-logo' },
+      { video: '/video/nexaero/seat-welcome.mp4', width: 2000, height: 1440, wide: true },
+      { snippet: 'nexaero-flight' },
+      { snippet: 'nexaero-film' },
+      { snippet: 'nexaero-dish' },
+      { video: '/video/nexaero/belt.mp4', width: 960, height: 960 },
+      { video: '/video/nexaero/seat-catering.mp4', width: 2000, height: 1440, wide: true },
+      { image: '/projects/nexaero/pass-back.webp', width: 1200, height: 800 },
+      { snippet: 'nexaero-crew' },
+      { video: '/video/nexaero/vest.mp4', width: 1080, height: 608 },
+      { snippet: 'nexaero-place' },
+      { snippet: 'nexaero-chip' },
+      { video: '/video/nexaero/seat-globe.mp4', width: 2000, height: 1440, wide: true },
+      { snippet: 'nexaero-map' },
+      { snippet: 'nexaero-next' },
+      { video: '/video/nexaero/seat-shade.mp4', width: 2000, height: 1440, wide: true },
+      { snippet: 'nexaero-icons' },
+      { snippet: 'nexaero-window' },
+      // one design language: all the pieces on one travelling board, across every column
+      { snippet: 'nexaero-board', wide: 'full' },
+    ],
+  },
+  {
     name: 'Kiko',
     // A side project, not client work: the third info block reads "Side
     // project" (from `kind`) with the `solo` line in place of a team list.

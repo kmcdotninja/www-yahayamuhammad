@@ -154,7 +154,7 @@ const STATIC_CHUNKS = [
       ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][projects.length] || projects.length
     } projects on it: ${listify(
       projects.map((p) => p.name),
-    )}. Kiko and Kutuby open their websites, trykiko.app and kutuby.com. Rednoxx opens its live design system. Groq is up as a teaser for now while I finish writing it. Ask me about any of them by name and I’ll tell you what I did.`,
+    )}. Kiko and Kutuby open their websites, trykiko.app and kutuby.com. Rednoxx opens its live design system. Nexaero is a concept, shown in films and live pieces of its interface. Groq is up as a teaser for now while I finish writing it. Ask me about any of them by name and I’ll tell you what I did.`,
     suggestions: projects.slice(0, 3).map((p) => `Tell me about ${p.name}`),
   },
   {
@@ -345,6 +345,6 @@ export const FALLBACK = {
   id: 'fallback',
   title: 'Not on the site',
   answer:
-    'I don’t have that on the site, so I won’t guess. I can tell you about the projects (Kiko, Kutuby, Rednoxx and Groq), how Yahaya works, how he went from civil engineering to design, the story behind this site, or how to get in touch.',
+    'I don’t have that on the site, so I won’t guess. I can tell you about the projects (Nexaero, Kiko, Rednoxx, Kutuby and Groq), how Yahaya works, how he went from civil engineering to design, the story behind this site, or how to get in touch.',
   suggestions: STARTERS,
 }
