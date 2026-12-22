@@ -1,6 +1,6 @@
 // What each Nexaero piece does while it is on screen, over and over. A life gets `at` (find an element in the piece),
 // the piece itself, its finger, `wait`, and `rest` (a wait the board can cut short when its camera arrives); when the card leaves the screen `wait` stops resolving, so the life ends there.
-import { dockOn } from './dock.js'
+import { MEALS, POSTERS, dockOn } from './dock.js'
 
 const wordsOf = (piece) => [...piece.querySelectorAll('.words span')]
 
@@ -59,11 +59,24 @@ export const LIVES = {
     rest: (at, piece) => choose(at, piece, false),
     live: async ({ at, piece, finger, wait, rest }) => { await finger.tap(84, 194.5, at('.nx__pill')); choose(at, piece, !piece.classList.contains('is-on')); await wait(500); finger.hide(); await rest(3600) },
   },
+  // a finger flicks the posters along, a nudge or a long spin, round and round
+  posters: {
+    rest: (at, piece) => piece.nxDock?.reset(),
+    live: async ({ piece, finger, wait, rest }) => {
+      const dock = (piece.nxDock ||= dockOn(piece, POSTERS))
+      piece.querySelectorAll('img').forEach((img) => { img.loading = 'eager' })
+      for (const by of [1, 1, 3, 1, 4]) {
+        await finger.move(330, 240, 420); finger.press(true); await wait(110)
+        dock.hold(finger.x); finger.move(110, 240, 520); await wait(300)
+        dock.letGo(by); finger.hide(); await rest(by > 1 ? 1900 : 1300)
+      }
+    },
+  },
   // flick through the dock, choose what lands in the middle, change your mind, and on to the next
   meals: {
     rest: (at, piece) => { if (piece.nxDock) { cart(at, piece, false); piece.nxDock.reset() } },
     live: async ({ at, piece, finger, wait, rest }) => {
-      const dock = (piece.nxDock ||= dockOn(piece))
+      const dock = (piece.nxDock ||= dockOn(piece, MEALS))
       piece.querySelectorAll('img').forEach((img) => { img.loading = 'eager' })
       for (const by of [2, 2, 3]) { // never stops on the one that is sold out
         await finger.tap(221, 368, at('.nx__pill')); cart(at, piece, true); await wait(420); finger.hide(); await wait(1500)

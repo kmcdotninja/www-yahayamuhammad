@@ -1,5 +1,5 @@
 import { Cell, Img, T, Words } from './parts.jsx'
-import { FIRST, MEALS, place } from './dock.js'
+import { MEALS, POSTERS, place } from './dock.js'
 
 // the 3D icons, placed as in Figma: file, left, top, size
 const ICONS = [['plane-3d', 66, 19, 72], ['globe', 181, 19, 76], ['pin-3d', 300, 19, 76], ['meal-3d', 64, 96, 76], ['ticket-3d', 183, 96, 76], ['clock', 302, 96, 76], ['coffee', 183, 173, 76]]
@@ -16,7 +16,6 @@ export const PIECES = {
     body: (
       <div className="nx__piece nx-flight">
         <p style={{ top: 14.7 }}>NX 017 · DOH to LHR</p>
-        <div className="x"><Img src="close.svg" /></div>
         <p className="tag">Cruise</p>
         <p style={{ top: 66.7, color: '#cdc8c2' }}>Time to London</p>
         <p className="hero"><T t="h">4h</T> <T t="m">10m</T></p>
@@ -70,11 +69,16 @@ export const PIECES = {
       </div>
     ),
   },
+  posters: {
+    ratio: '1 / 1', w: 442, fill: 1, label: 'The films on board: an endless row of posters, each swelling as it passes the middle',
+    body: <div className="nx__piece nx-posters">{POSTERS.items.map((film, i) => <div key={film} className="item" style={{ transform: place(POSTERS, i, POSTERS.first) }}><Img src={`poster-${film}.webp`} /></div>)}</div>,
+  },
+  // not on the page for now: the catering film shows the meals (kept to use again)
   meals: {
     ratio: '1 / 1', w: 442, fill: 1, label: 'Choosing a meal: a row of dishes that swell as they pass the middle, and a button to add one to the cart',
     body: (
       <div className="nx__piece nx-meals">
-        {MEALS.map((meal, i) => <div key={meal} className="meal" style={{ transform: place(i, FIRST) }}><Img src={`dock-${meal}.webp`} />{meal === 'salmon' && <p>Sold out</p>}</div>)}
+        {MEALS.items.map((meal, i) => <div key={meal} className="item" style={{ transform: place(MEALS, i, MEALS.first) }}><Img src={`dock-${meal}.webp`} />{meal === 'salmon' && <p>Sold out</p>}</div>)}
         <div className="shut"><svg viewBox="0 0 12 12"><path d="M1.5 1.5l9 9m0-9l-9 9" /></svg></div>
         <div className="nx__pill"><b className="n">1</b><i className="nx__swap">Choose</i></div>
       </div>

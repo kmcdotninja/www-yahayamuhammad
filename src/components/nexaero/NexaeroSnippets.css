@@ -61,8 +61,6 @@
 /* flight details */
 .nx-flight { width: 233.5px; height: 403.1px; border-radius: 17.2px; background: #1a1817; font-size: 9.22px; line-height: 12.4px; color: #a8a29c; }
 .nx-flight > * { position: absolute; left: 14.7px; }
-.nx-flight .x { left: 204px; top: 7.4px; width: 22.1px; height: 22.1px; border-radius: 50%; background: #2a2725; }
-.works--grid .project__tile .nx-flight .x img { left: 8.15px; top: 8.15px; width: 5.8px; }
 .nx-flight .tag { top: 37px; height: 19.8px; padding: 3.7px 8.6px; border-radius: 99px; background: rgb(255 91 31 / 0.16); color: #ff9a6b; }
 .nx-flight .hero { top: 82.8px; font-size: 34.4px; font-weight: 400; line-height: 34.4px; letter-spacing: -0.04em; color: #f4f3f1; font-variant-numeric: tabular-nums; }
 /* the way flown and the plane at its head; --at (0 to 1, lives.js tellTime) moves both */
@@ -99,9 +97,9 @@
 
 /* the meals, moved by dock.js; the button splits in two and closes up again on a spring */
 .nx-meals { width: 442px; height: 442px; --spring: linear(0, 0.233, 0.453, 0.644, 0.797, 0.913, 0.994, 1.046, 1.074, 1.085, 1.083, 1.074, 1.062, 1.048, 1.035, 1.023, 1.013, 1.006, 1.001, 0.998, 0.996, 0.995, 0.995, 0.995, 0.996, 0.997, 0.998, 0.999, 1); }
-.nx-meals .meal { position: absolute; left: 78.5px; top: 41px; width: 285px; height: 285px; border-radius: 27px; overflow: hidden; will-change: transform; }
-.works--grid .project__tile .nx-meals .meal img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.nx-meals .meal p { position: absolute; left: 11.5px; top: 11.5px; padding: 6px 12px; border-radius: 99px; background: #2b2a29; font-size: 14.5px; line-height: 18px; }
+.nx-meals .item { position: absolute; left: 78.5px; top: 41px; width: 285px; height: 285px; border-radius: 27px; overflow: hidden; will-change: transform; }
+.works--grid .project__tile .nx-meals .item img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nx-meals .item p { position: absolute; left: 11.5px; top: 11.5px; padding: 6px 12px; border-radius: 99px; background: #2b2a29; font-size: 14.5px; line-height: 18px; }
 .nx-meals .nx__pill, .nx-meals .shut { top: 348px; height: 40.5px; }
 .nx-meals .nx__pill { left: 97.2px; width: 247.6px; background: #1a1817; color: #f4f3f1; font-size: 14px; transition: width 760ms var(--spring), scale 160ms ease, background 260ms ease, color 260ms ease; }
 .nx-meals .shut { position: absolute; left: 304.3px; width: 40.5px; border-radius: 50%; background: #1a1817; transform: translateX(-30px) scale(0.5); opacity: 0; transition: transform 760ms var(--spring), opacity 120ms ease 120ms, scale 160ms ease; }
@@ -112,6 +110,11 @@
 .nx-meals.is-on .n { transform: none; opacity: 1; transition: transform 760ms var(--spring) 120ms, opacity 100ms ease 120ms; }
 .nx-meals .nx__pill .nx__swap { transition: translate 760ms var(--spring); } .nx-meals.is-on .nx__pill .nx__swap { translate: 11px 0; }
 .nx-meals.is-on .shut { transform: none; opacity: 1; transition-delay: 60ms, 0ms, 0ms; } .nx-meals.is-on .shut svg { transform: none; }
+
+/* the film posters, moved by dock.js */
+.nx-posters { width: 442px; height: 442px; }
+.nx-posters .item { position: absolute; left: 100.75px; top: 40.6px; width: 240.5px; height: 360.75px; border-radius: 18px; box-shadow: 0 14px 28px -8px rgb(40 26 14 / 0.38), 0 2px 5px rgb(40 26 14 / 0.12); will-change: transform; }
+.works--grid .project__tile .nx-posters .item img { inset: 0; width: 100%; height: 100%; border-radius: 18px; object-fit: cover; }
 
 /* a place */
 .nx-place { width: 343.4px; height: 267px; border-radius: 17.2px; color: #fff; }
