@@ -18,7 +18,7 @@ const shade = (at, y, ms) => { const s = at('.shade'); s.style.transitionDuratio
 const choose = (at, piece, on) => { piece.classList.toggle('is-on', on); put(at('.nx__swap'), on ? '✓ Your meal' : 'Choose') }
 const cart = (at, piece, on) => { piece.classList.toggle('is-on', on); put(at('.nx__swap'), on ? 'Add to cart' : 'Choose'); piece.nxDock.choose(on) }
 const save = (at, piece, on) => { piece.classList.toggle('is-on', on); put(at('.nx__swap'), on ? 'Saved to your trip' : 'Save this place') }
-// the film never stops while the card is on screen: Play only clears the title away, and a tap brings it back
+// the picture never stops moving while the card is on screen: Play clears the title away and shows the line, a tap brings the title back
 const watch = (piece, on) => piece.classList.toggle('is-on', on)
 
 // the map's streets and its pin move together: the pin sits at the centre they scale from, so it only needs the shift
@@ -38,9 +38,8 @@ const show = (piece, i, now) => ['.art img', '.title'].forEach((group) => piece.
 
 export const LIVES = {
   film: {
-    rest: (at, piece) => { watch(piece, false); at('video').pause() },
+    rest: (at, piece) => watch(piece, false),
     live: async ({ at, piece, finger, wait, rest }) => {
-      at('video').play().catch(() => {})
       await finger.tap(...middle(at('.nx__pill'), piece), at('.nx__pill')); watch(piece, true); await wait(350); finger.hide(); await rest(7000)
       await finger.tap(210, piece.offsetHeight * 0.484, at('.copy')); watch(piece, false); await wait(350); finger.hide(); await rest(2600)
     },

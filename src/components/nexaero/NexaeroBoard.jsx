@@ -14,7 +14,7 @@ const GAP = 16
 const COLUMNS = [
   { w: 343.4, rows: [[190, ['film', 0, 0]], [267, ['place', 0, 0]], [208.3, ['dish', 0, 0], ['dish2', 176.3, 0]], [147.4, ['qr', 0, 0], ['food', 162.8, 0], ['chip', 162.8, 112.9]]] },
   { w: 492.2, rows: [[140.3, ['crew2', 0, 0]], [403.1, ['flight', 0, 0], ['window', 252.4, 0], ['next', 246.1, 322.4]], [277, ['place2', 0, 0]], [140.3, ['crew', 0, 0]]] },
-  { w: 746.5, rows: [[505.8, ['pass', 0, 0]], [208.7, ['map', 0, 0], ['station', 473.7, 0], ['heathrow', 473.7, 85.9], ['save', 473.7, 171.9]], [202, ['spring', 0, 0], ['sintel', 381.3, 0]]] },
+  { w: 746.5, rows: [[505.8, ['pass', 0, 0]], [208.7, ['map', 0, 0], ['station', 473.7, 0], ['heathrow', 473.7, 85.9], ['save', 473.7, 171.9]], [202, ['spiderman', 0, 0], ['odyssey', 381.3, 0]]] },
 ]
 // the camera's stops: piece, its size, its name
 const STOPS = [['film', 343, 190, 'Film card'], ['crew2', 492, 140, 'Announcement'], ['window', 234, 308, 'Window'], ['pass', 746, 506, 'Boarding pass'], ['save', 273, 37, 'Save button'], ['map', 464, 209, 'Map'], ['flight', 233, 403, 'Flight details'], ['next', 246, 81, 'Up next'], ['place', 343, 267, 'Place card'], ['dish', 167, 208, 'Meal card'], ['chip', 181, 35, 'Trip status']]
@@ -91,12 +91,8 @@ export default function NexaeroBoard() {
       const at = (s) => piece.querySelector(s), finger = fingerOn(piece, wait), life = LIVES[key]
       // a piece rests between turns, and starts early when the camera arrives
       const rest = (ms) => Promise.race([wait(ms), new Promise((ok) => { cue[name] = () => live && ok() })])
-      const film = at('video')
-      const played = () => { at('.line i').style.transform = `scaleX(${film.currentTime / (film.duration || 1)})` }
-      film?.addEventListener('timeupdate', played)
       ;(async () => { await wait(400 + i * 420); while (live) await life.live({ at, piece, finger, wait, rest }) })()
       return () => {
-        film?.removeEventListener('timeupdate', played)
         finger.remove()
         piece.querySelectorAll('.is-down').forEach((el) => el.classList.remove('is-down'))
         life.rest?.(at, piece)

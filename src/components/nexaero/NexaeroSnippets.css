@@ -49,13 +49,17 @@
 
 /* the film card */
 .nx-film { width: 343.4px; height: 190px; border-radius: 16px; background: #171413; color: #fff; font-size: 8.58px; }
-.works--grid .project__tile .nx .nx-film > video { inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.nx-film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 6 4 / 0.82), rgb(10 6 4 / 0.15) 55%, transparent 80%); transition: opacity 500ms ease; }
+.works--grid .project__tile .nx .nx-film .scene { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
+/* the scene moves like a slow camera, only where it is being watched (not in the board's repeats) */
+.nx--full .nx-film .scene, [data-piece] .nx-film .scene { transform-origin: 62% 0; animation: nx-camera 13s ease-in-out infinite alternate; }
+@keyframes nx-camera { from { transform: scale(1.03) translate(1.2%, 0); } to { transform: scale(1.22) translate(-2.4%, 0); } }
+.nx-film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(10 6 4 / 0.88), rgb(10 6 4 / 0.42) 38%, transparent 72%); transition: opacity 500ms ease; }
 .nx-film .copy { position: absolute; z-index: 1; left: 13.7px; bottom: 13.7px; height: 85.9px; line-height: 11.6px; transition: opacity 400ms ease, transform 500ms ease; }
 .nx-film .name { margin: 2.3px 0; font-size: 27.47px; font-weight: 400; line-height: 27.5px; letter-spacing: -0.035em; }
 .nx-film .nx__pill { left: 0; top: 62.1px; width: 52.3px; height: 23.8px; gap: 6.5px; font-size: 9.16px; }
 .nx-film .line { position: absolute; z-index: 1; left: 13.7px; right: 13.7px; bottom: 13px; height: 3px; border-radius: 9px; overflow: hidden; background: rgb(255 255 255 / 0.28); opacity: 0; transition: opacity 400ms ease; }
-.nx-film .line i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0.02); }
+.nx-film .line i { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0.02); animation: nx-play 60s linear infinite; }
+@keyframes nx-play { from { transform: scaleX(0.02); } to { transform: scaleX(1); } }
 .nx-film.is-on .copy { opacity: 0; transform: translateY(6px); } .nx-film.is-on::after { opacity: 0.35; } .nx-film.is-on .line { opacity: 1; }
 
 /* flight details */
@@ -113,7 +117,7 @@
 
 /* the film posters, moved by dock.js */
 .nx-posters { width: 442px; height: 442px; }
-.nx-posters .item { position: absolute; left: 100.75px; top: 40.6px; width: 240.5px; height: 360.75px; border-radius: 18px; box-shadow: 0 14px 28px -8px rgb(40 26 14 / 0.38), 0 2px 5px rgb(40 26 14 / 0.12); will-change: transform; }
+.nx-posters .item { position: absolute; left: 100.75px; top: 40.6px; width: 240.5px; height: 360.75px; border-radius: 18px; box-shadow: 0 16px 30px -8px rgb(0 0 0 / 0.55); will-change: transform; }
 .works--grid .project__tile .nx-posters .item img { inset: 0; width: 100%; height: 100%; border-radius: 18px; object-fit: cover; }
 
 /* a place */
@@ -157,7 +161,6 @@
 /* pieces that fill their card (Figma frame 63:17631): no edge of their own, the card is the edge */
 .nx--full .nx__piece { border-radius: 0; -webkit-mask: none; mask: none; }
 .nx--full .nx-film, .nx--full .nx-place { height: 343.4px; }
-.works--grid .project__tile .nx--full .nx-film > video { inset: auto; left: 0; top: 50%; width: 219%; height: auto; transform: translateY(-50%); }
 .nx--full .nx-film .copy { left: 26.2px; bottom: 34.6px; } .nx--full .nx-film .line { left: 26.2px; right: 26.2px; bottom: 34.6px; }
 .works--grid .project__tile .nx--full .nx-place img { height: 105%; }
 .nx--full .nx-map { top: -4.5px; }

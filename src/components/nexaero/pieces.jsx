@@ -46,9 +46,9 @@ export const PIECES = {
     ratio: '1 / 1', w: 343.4, fill: 1.01, full: true, tone: 'dark', label: 'Tonight’s pick, playing from its card',
     body: (
       <div className="nx__piece nx-film nx__cut">
-        <video src="/video/nexaero/film.mp4" poster="/video/nexaero/film-poster.webp" muted loop playsInline preload="none" />
+        <Img src="still-dune.webp" className="scene" />
         <div className="copy">
-          <p>Tonight’s pick</p><p className="name">Tears of Steel</p><p style={{ opacity: 0.8 }}>12m · Sci-Fi, Action</p>
+          <p>Tonight’s pick</p><p className="name">Dune: Part Three</p><p style={{ opacity: 0.8 }}>2h 31m · Action, Adventure</p>
           <div className="nx__pill"><Img src="play.svg" />Play</div>
         </div>
         <div className="line"><i /></div>
@@ -59,18 +59,18 @@ export const PIECES = {
     ratio: '5 / 2', w: 246.1, fill: 0.78, label: 'Up next, counting down to each film',
     body: (
       <div className="nx__piece nx-next">
-        <div className="art nx__cut"><Img src="cosmos.webp" className="now" /><Img src="sintel.webp" /><Img src="spring.webp" /></div>
+        <div className="art nx__cut"><Img src="still-spider-man.webp" className="now" /><Img src="still-odyssey.webp" /><Img src="still-avengers.webp" /></div>
         <p style={{ top: 6.7 }}>Up next in <i className="nx__swap count">6s</i></p>
-        <div className="title now"><p className="name">Cosmos<br />Laundromat...</p><p className="meta">12m · Fantasy</p></div>
-        <div className="title"><p className="name">Sintel</p><p className="meta">14m · Fantasy, Adventure</p></div>
-        <div className="title"><p className="name">Spring</p><p className="meta">7m · Fantasy, Family</p></div>
+        <div className="title now"><p className="name">Spider-Man:<br />Brand New Day</p><p className="meta">2h 25m · Action</p></div>
+        <div className="title"><p className="name">The Odyssey</p><p className="meta">2h 53m · Action</p></div>
+        <div className="title"><p className="name">Avengers:<br />Doomsday</p><p className="meta">2h 32m · Action</p></div>
         <div className="nx__pill"><Img src="next.svg" />Play</div>
         <svg className="ring" viewBox="0 0 68.3 35.5"><rect x="1" y="1" width="66.3" height="33.5" rx="16.75" pathLength="1" /></svg>
       </div>
     ),
   },
   posters: {
-    ratio: '1 / 1', w: 442, fill: 1, label: 'The films on board: an endless row of posters, each swelling as it passes the middle',
+    ratio: '1 / 1', w: 442, fill: 1, tone: 'icons', label: 'The films on board: an endless row of posters, each swelling as it passes the middle',
     body: <div className="nx__piece nx-posters">{POSTERS.items.map((film, i) => <div key={film} className="item" style={{ transform: place(POSTERS, i, POSTERS.first) }}><Img src={`poster-${film}.webp`} /></div>)}</div>,
   },
   // not on the page for now: the catering film shows the meals (kept to use again)
@@ -154,16 +154,16 @@ export const BOARD_PIECES = {
   place2: <div className="nx__piece nx-place nx-place--big nx__cut"><div className="now"><Img src="cape-town-wide.webp" /><p>Cape Town</p></div></div>,
   station: <div className="nx__piece nx-info"><Img src="pin.webp" /><p>Nearest station</p><p>Hyde Park Corner or Marble Arch</p></div>,
   heathrow: <div className="nx__piece nx-info nx-info--two"><Img src="plane.webp" /><p>From Heathrow</p><p>Direct on the Piccadilly line, about 45<br />min</p></div>,
-  spring: (
+  spiderman: (
     <div className="nx__piece nx-film nx-film--short nx__cut">
-      <Img src="spring.webp" className="art" />
-      <div className="copy"><p className="name">Spring</p><p style={{ opacity: 0.8 }}>7m · Fantasy, Family</p><div className="nx__pill"><Img src="play.svg" />Play</div></div>
+      <Img src="still-spider-man.webp" className="art" />
+      <div className="copy"><p className="name">Spider-Man</p><p style={{ opacity: 0.8 }}>2h 25m · Action, Adventure</p><div className="nx__pill"><Img src="play.svg" />Play</div></div>
     </div>
   ),
-  sintel: (
+  odyssey: (
     <div className="nx__piece nx-film nx-film--short nx__cut">
-      <Img src="sintel.webp" className="art" />
-      <div className="copy"><p className="name">Sintel</p><p style={{ opacity: 0.8 }}>14m · Fantasy, Adventure</p><div className="nx__pill"><Img src="play.svg" />Play</div></div>
+      <Img src="still-odyssey.webp" className="art" />
+      <div className="copy"><p className="name">The Odyssey</p><p style={{ opacity: 0.8 }}>2h 53m · Action, Adventure</p><div className="nx__pill"><Img src="play.svg" />Play</div></div>
     </div>
   ),
 }

@@ -36,14 +36,10 @@ export default function NexaeroCard({ piece: name }) {
     const finger = life && fingerOn(piece, wait)
     let ticking
     if (at('[data-t]')) { tellTime(piece, true); ticking = setInterval(() => tellTime(piece), 200) }
-    const film = at('video')
-    const played = () => { at('.line i').style.transform = `scaleX(${film.currentTime / (film.duration || 1)})` }
-    film?.addEventListener('timeupdate', played)
     if (life) (async () => { await wait(900); while (live) await life.live({ at, piece, finger, wait, rest: wait }) })()
     return () => {
       live = false
       clearInterval(ticking)
-      film?.removeEventListener('timeupdate', played)
       finger?.remove()
       piece.querySelectorAll('.is-down').forEach((el) => el.classList.remove('is-down'))
       life?.rest?.(at, piece)
