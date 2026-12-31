@@ -18,7 +18,7 @@ import { KITS, SOUNDS, useSnd, warmKit } from '../hooks/useSnd.js'
 
 // All the words, dates and photographs on this page live in src/data/timeline.js
 // so they can be edited without touching any of the logic below.
-import { APPROACH, HEADLINE, LEDE, TIMELINE } from '../data/timeline.js'
+import { APPROACH, LEDE, STATEMENT, TIMELINE } from '../data/timeline.js'
 
 const MONTHS_SHORT = [
   'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
@@ -244,11 +244,7 @@ function Shots({ chapter }) {
               // own ratio) and the part worth keeping isn't centred.
               style={s.pos ? { objectPosition: s.pos } : undefined}
             />
-            <span
-              className={`tl__shot-cap${s.capTone === 'dark' ? ' tl__shot-cap--dark' : ''}`}
-            >
-              {s.cap}
-            </span>
+            <span className="tl__shot-cap">{s.cap}</span>
           </li>
         ))}
       </ul>
@@ -822,18 +818,52 @@ export default function AboutTimelinePage() {
       <TopNav />
 
       <main className="ab2">
-        <section className="ab2__hero">
-          <h1 className="ab2__headline" data-reveal>
-            {/* Breaks are authored, not left to the measure: a short indented
-                opener over two full-width lines is a composition. Below the
-                desktop breakpoint they revert to inline and wrap naturally. */}
-            {HEADLINE.split('\n').map((line) => (
-              <span className="ab2__headline-line" key={line}>
-                {line}{' '}
+        {/* A stepped statement, then the lede and the portraits sharing one left
+            edge. The portraits come before the lede in the markup because that
+            is the phone order; on desktop the lede is lifted above them. */}
+        <div className="tl__intro">
+          <h1 className="tl__statement" data-reveal>
+            {Object.entries(STATEMENT).map(([size, lines]) => (
+              <span className={`tl__statement-${size}`} key={size}>
+                {lines.map((line) => (
+                  <span className="tl__statement-line" key={line}>
+                    {line}{' '}
+                  </span>
+                ))}
               </span>
             ))}
           </h1>
-          <p className="ab2__lede" data-reveal>
+
+          <section className="ab2__portraits" data-reveal data-reveal-start="top 99%">
+            <figure className="ab2__portrait">
+              <Picture
+                src="/images/headshot-2026.webp"
+                alt="Yahaya Muhammad"
+                className="ab2__portrait-img"
+                width={1100}
+                height={1375}
+                loading="eager"
+                decoding="async"
+                draggable={false}
+              />
+              <figcaption className="ab2__portrait-cap">This is me</figcaption>
+            </figure>
+            <figure className="ab2__portrait">
+              <Picture
+                src="/images/portrait-laughing.webp"
+                alt="Yahaya Muhammad laughing, one hand on his head"
+                className="ab2__portrait-img"
+                width={1100}
+                height={1375}
+                loading="eager"
+                decoding="async"
+                draggable={false}
+              />
+              <figcaption className="ab2__portrait-cap">Also me</figcaption>
+            </figure>
+          </section>
+
+          <p className="ab2__lede tl__lede" data-reveal>
             {withLinks(LEDE, (a, href) =>
               href.includes('friends.figma.com') ? (
                 <StickerBurst src={FOF_STICKER}>{a}</StickerBurst>
@@ -842,40 +872,7 @@ export default function AboutTimelinePage() {
               ),
             )}
           </p>
-        </section>
-
-        {/* The portraits are sized to break the fold under the hero (see
-            .ab2__hero in AboutPage2.css) — so they reveal as soon as any of
-            that band shows, rather than waiting for the usual 92% mark and
-            leaving the tease blank. */}
-        <section className="ab2__portraits" data-reveal data-reveal-start="top 99%">
-          <figure className="ab2__portrait">
-            <Picture
-              src="/images/headshot-2026.webp"
-              alt="Yahaya Muhammad"
-              className="ab2__portrait-img"
-              width={1100}
-              height={1375}
-              loading="eager"
-              decoding="async"
-              draggable={false}
-            />
-            <figcaption className="ab2__portrait-cap">This is me</figcaption>
-          </figure>
-          <figure className="ab2__portrait">
-            <Picture
-              src="/images/portrait-laughing.webp"
-              alt="Yahaya Muhammad laughing, one hand on his head"
-              className="ab2__portrait-img"
-              width={1100}
-              height={1375}
-              loading="eager"
-              decoding="async"
-              draggable={false}
-            />
-            <figcaption className="ab2__portrait-cap">Also me</figcaption>
-          </figure>
-        </section>
+        </div>
 
         <Timeline />
 

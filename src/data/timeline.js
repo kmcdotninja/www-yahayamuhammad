@@ -15,8 +15,7 @@
 //     collapse: true,                 // optional; masonry only — see below
 //     shots: [                        // optional; [] or omit for a text chapter
 //       { src: '/about/photo.webp', alt: 'Described for screen readers',
-//         cap: 'CAPTION', ar: 1800 / 2225,
-//         capTone: 'dark' },          // optional; for light-cornered photos
+//         cap: 'CAPTION', ar: 1800 / 2225 },
 //     ],
 //   }
 //
@@ -42,8 +41,6 @@
 //      page fills in, and it is what lets a row justify cleanly.
 //      `pos` (optional) is the CSS object-position that decides which part of a
 //      cropped photo you keep — '50% 60%' frames low, '50% 0' keeps the top.
-//      `capTone: 'dark'` (optional) prints the caption in ink rather than white,
-//      for photographs whose bottom-left corner is light.
 //
 //   3. `\n` in a title is an authored line break. These are set in a display
 //      face at hero size, so where a line turns is a composition decision — it
@@ -54,11 +51,26 @@
 // picked up automatically.
 // ---------------------------------------------------------------------------
 
-export const HEADLINE =
-  'I design and build\ntechnology that makes\nlife more human'
+// Two settings of the same sentence: one line per row, broken for desktop and
+// for phones. Each row is set as authored and never wraps (see .tl__statement).
+export const STATEMENT = {
+  wide: [
+    'For me, design is always a',
+    'balance of function and aesthetics.',
+    'I try to build things people',
+    'will love and use.',
+  ],
+  phone: [
+    'For me, design is',
+    'always a balance of',
+    'function and aesthetics.',
+    'I try to build things',
+    'people will love and use.',
+  ],
+}
 
 export const LEDE =
-  'I’ve designed products across education, healthcare, fintech, retail, and enterprise, taking ideas from research to production. I also lead and mentor designers at [Friends of Figma Kano](https://friends.figma.com/kano/).'
+  'I’m a product designer and engineer based in Doha, building products across fintech, education and healthcare. I take ideas from research to production, and I love mentoring other designers at [Friends of Figma Kano](https://friends.figma.com/kano/).'
 
 // The career and the trips on one track — which is why this page has no
 // separate work-experience list and no photo marquee. Every chapter reads the
@@ -76,9 +88,9 @@ export const TIMELINE = [
     // sit at a readable size instead of being stretched to the page rail.
     layout: 'strip',
     shots: [
-      { src: '/about/Yodabox/Mobile App.webp', alt: 'The Yoda Box mobile app', cap: 'Mobile app', ar: 858 / 1322 , capTone: 'dark'},
+      { src: '/about/Yodabox/Mobile App.webp', alt: 'The Yoda Box mobile app', cap: 'Mobile app', ar: 858 / 1322 },
       { src: '/about/Yodabox/The box.webp', alt: 'A Yoda Box sticker held in the hand', cap: 'The box', ar: 929 / 646 },
-      { src: '/about/Yodabox/Logo.webp', alt: 'The Yoda Box logo and its construction grid', cap: 'Logo', ar: 1014 / 647 , capTone: 'dark'},
+      { src: '/about/Yodabox/Logo.webp', alt: 'The Yoda Box logo and its construction grid', cap: 'Logo', ar: 1014 / 647 },
     ],
   },
   {
@@ -88,8 +100,8 @@ export const TIMELINE = [
     body: 'My parents always wanted me to be a doctor but life had other plans, somehow I still found myself in healthcare. Three years in line I have spent my time designing products that help clinicians care for patients, from hospital systems to vaccination platforms. Funny how things worked out.',
     layout: 'strip',
     shots: [
-      { src: '/about/Healthcare/North App.webp', alt: 'A patient appointment app for clinicians', cap: 'North app', ar: 723 / 1341 , capTone: 'dark'},
-      { src: '/about/Healthcare/Pneumacare Illustration.webp', alt: 'PneumaCare provider dashboard', cap: 'Pneumacare', ar: 960 / 945 , capTone: 'dark'},
+      { src: '/about/Healthcare/North App.webp', alt: 'A patient appointment app for clinicians', cap: 'North app', ar: 723 / 1341 },
+      { src: '/about/Healthcare/Pneumacare Illustration.webp', alt: 'PneumaCare provider dashboard', cap: 'Pneumacare', ar: 960 / 945 },
     ],
   },
   {
@@ -115,12 +127,12 @@ export const TIMELINE = [
     collapse: true,
     body: 'One of the greatest blessings of my life was answering the call to Makkah for pilgrimage. Two weeks away from work and the world, a lifetime of memories, and a journey that will stay with me forever.',
     shots: [
-      { src: '/about/transit.webp', alt: 'On the flight out', cap: 'In transit', ar: 1800 / 2373 , capTone: 'dark'},
-      { src: '/about/mecca.webp', alt: 'The Kaaba at Masjid al-Haram, Makkah', cap: 'Makkah', ar: 1800 / 2225 , capTone: 'dark'},
-      { src: '/about/Makkah/Muqam Ibrahim.webp', alt: 'Pilgrims in ihram passing Maqam Ibrahim at the Haram', cap: 'Maqam Ibrahim', ar: 783 / 1125 , capTone: 'dark'},
-      { src: '/about/Makkah/Uhud Mount.webp', alt: 'Mount Uhud, outside Madina', cap: 'Mount Uhud', ar: 783 / 1152 , capTone: 'dark'},
-      { src: '/about/Makkah/Madina Minaret.webp', alt: 'A minaret of the Prophet’s Mosque, Madina', cap: 'Madina minaret', ar: 783 / 1210 , capTone: 'dark'},
-      { src: '/about/madina.webp', alt: 'Arches at the Prophet’s Mosque, Madina', cap: 'Madina', ar: 1800 / 2225 , capTone: 'dark'},
+      { src: '/about/transit.webp', alt: 'On the flight out', cap: 'In transit', ar: 1800 / 2373 },
+      { src: '/about/mecca.webp', alt: 'The Kaaba at Masjid al-Haram, Makkah', cap: 'Makkah', ar: 1800 / 2225 },
+      { src: '/about/Makkah/Muqam Ibrahim.webp', alt: 'Pilgrims in ihram passing Maqam Ibrahim at the Haram', cap: 'Maqam Ibrahim', ar: 783 / 1125 },
+      { src: '/about/Makkah/Uhud Mount.webp', alt: 'Mount Uhud, outside Madina', cap: 'Mount Uhud', ar: 783 / 1152 },
+      { src: '/about/Makkah/Madina Minaret.webp', alt: 'A minaret of the Prophet’s Mosque, Madina', cap: 'Madina minaret', ar: 783 / 1210 },
+      { src: '/about/madina.webp', alt: 'Arches at the Prophet’s Mosque, Madina', cap: 'Madina', ar: 1800 / 2225 },
       { src: '/about/Makkah/Islamic History Museum.webp', alt: 'A scale model of the old city at the Islamic history museum', cap: 'Islamic history museum', ar: 783 / 1210 },
     ],
   },
@@ -137,7 +149,7 @@ export const TIMELINE = [
     collapse: true,
     shots: [
       { src: '/about/Singapore/Selfie.webp', alt: 'Yahaya Muhammad in Singapore', cap: 'Selfie', ar: 743 / 1321 },
-      { src: '/about/Singapore/Arab Street Exploration.webp', alt: 'Exploring Arab Street, Singapore', cap: 'Arab Street', ar: 932 / 1657 , capTone: 'dark'},
+      { src: '/about/Singapore/Arab Street Exploration.webp', alt: 'Exploring Arab Street, Singapore', cap: 'Arab Street', ar: 932 / 1657 },
       { src: '/about/Singapore/Marina Bay Night.webp', alt: 'Marina Bay after dark', cap: 'Marina Bay night',
         // Top third is empty night sky. Cropped shorter and framed low so the
         // height comes out of the black, not off the building.
@@ -153,7 +165,7 @@ export const TIMELINE = [
       { src: '/about/Singapore/Temasek Shop House.webp', alt: 'A Temasek shop house', cap: 'Temasek shop house', ar: 1334 / 1321 },
       { src: '/about/Singapore/Marina Shop.webp', alt: 'A shopfront at Marina Bay', cap: 'Marina shop', ar: 944 / 1321 },
       { src: '/about/Singapore/Audi Shop.webp', alt: 'An Audi showroom', cap: 'Audi shop', ar: 967 / 1639 },
-      { src: '/about/Singapore/Trip Friends.webp', alt: 'With friends on the trip', cap: 'Trip friends', ar: 1800 / 1694 , capTone: 'dark'},
+      { src: '/about/Singapore/Trip Friends.webp', alt: 'With friends on the trip', cap: 'Trip friends', ar: 1800 / 1694 },
     ],
   },
 ]

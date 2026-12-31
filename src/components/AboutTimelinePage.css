@@ -527,30 +527,29 @@
   object-fit: cover;
 }
 
-/* The Doto label-printer caption. No drop shadow — it was only ever propping up
-   white text on images that happened to be light.
-   Instead the tone is chosen per photograph in src/data/timeline.js: white by
-   default, `capTone: 'dark'` where the corner it sits in is light. An automatic
-   blend was tried and rejected — inversion has a blind spot at mid-grey, and on
-   saturated images it returns the complementary colour, which reads as a fault
-   rather than a decision. Two tones chosen by eye beat one clever rule. */
-.tl__shot-cap {
+/* Captions sit on their own ink label, like tape from a label printer. The
+   photographs run from white shirts to night skies and are cropped differently at
+   every width, so no single text colour (or hand-picked tone per photo) stays
+   readable; a label does on all of them. */
+.tl__shot-cap,
+.tl__intro .ab2__portrait-cap {
   position: absolute;
-  left: 14px;
-  bottom: 12px;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
   margin: 0;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #0a0a0a;
   font-family: 'Doto', var(--sans);
   font-weight: 900;
-  font-size: var(--fs-caption);
-  letter-spacing: 0.12em;
+  font-size: 14px;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  text-shadow: none;
   color: #fff;
   pointer-events: none;
-}
-
-/* For photographs whose bottom-left corner is light. */
-.tl__shot-cap--dark {
-  color: #0a0a0a;
 }
 
 /* ---- Responsive ---- */
@@ -713,5 +712,160 @@
   .tl__head-chip {
     font-size: 12px;
     padding: 2px 7px;
+  }
+}
+
+/* ---- Intro ---- */
+/* A stepped statement over a right-hand column: the lede and the portraits
+   start on the same line and the portraits run out to the rail. */
+.tl__intro {
+  /* The width between the rails, so the type can be sized to fill it. */
+  --intro-w: calc(min(100vw, 1512px) - 2 * var(--pad));
+  display: flex;
+  flex-direction: column;
+  margin-bottom: clamp(52px, 8vw, 120px);
+}
+
+.tl__statement {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  /* Held at the large optical size so the rows keep their proportions as the
+     type scales, and the authored breaks fit at every width. */
+  font-variation-settings: 'opsz' 72;
+  font-size: calc(var(--intro-w) / 14.7);
+  line-height: 1.04;
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+  text-wrap: wrap;
+  white-space: nowrap;
+  color: #fff;
+}
+
+[data-theme='light'] .tl__statement {
+  color: var(--text);
+}
+
+.tl__statement-wide,
+.tl__statement-line {
+  display: block;
+}
+
+.tl__statement-phone {
+  display: none;
+}
+
+.tl__statement-wide .tl__statement-line:nth-child(1) {
+  padding-left: 21.8%;
+}
+.tl__statement-wide .tl__statement-line:nth-child(2) {
+  padding-left: 6.6%;
+}
+.tl__statement-wide .tl__statement-line:nth-child(n + 3) {
+  padding-left: 16.1%;
+}
+
+.tl__intro .tl__lede {
+  order: 1;
+  max-width: 480px;
+  margin: clamp(36px, 4.6vw, 68px) 0 0 52.7%;
+}
+
+.tl__intro .ab2__portraits {
+  order: 2;
+  margin: clamp(28px, 3.4vw, 52px) 0 0 52.7%;
+}
+
+.tl__intro .ab2__portrait {
+  flex: 1 1 0;
+  width: auto;
+}
+
+/* Phones: statement, the pair side by side, then the lede pushed to the right. */
+@media (max-width: 760px) {
+  .tl__statement {
+    font-size: calc(var(--intro-w) / 9.5);
+    line-height: 1.06;
+  }
+  .tl__statement-wide {
+    display: none;
+  }
+  .tl__statement-phone {
+    display: block;
+  }
+  .tl__statement-phone .tl__statement-line:first-child {
+    padding-left: 18%;
+  }
+  .tl__intro .ab2__portraits {
+    order: 1;
+    flex-direction: row;
+    gap: 6px;
+    margin: 32px 0 0;
+  }
+  .tl__intro .tl__lede {
+    order: 2;
+    max-width: none;
+    margin: 24px 0 0 22%;
+  }
+}
+
+/* The scroll flare paints the photographs on a fixed canvas at z-index 1. Lifting
+   the section over it keeps the captions from being painted out; the photo itself
+   is transparent while the canvas is drawing it, so the effect still shows. */
+.tl__intro .ab2__portraits {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 760px) {
+  .tl__intro .ab2__portrait-cap {
+    left: 8px;
+    bottom: 8px;
+    padding: 4px 6px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* The first screen always ends on a slice of the portraits, so there is something
+   to scroll to. On laptop-height windows the air gives way first (nav clearance,
+   then the two gaps); the type only eases down on very short ones. */
+@media (min-width: 761px) and (max-height: 1000px) {
+  .ab2:has(.tl__intro) {
+    --ab2-top: 108px;
+    padding-top: var(--ab2-top);
+  }
+  .tl__statement {
+    font-size: min(calc(var(--intro-w) / 14.7), 12svh);
+  }
+  .tl__intro .tl__lede {
+    max-width: 560px;
+    margin-top: 34px;
+  }
+  .tl__intro .ab2__portraits {
+    margin-top: 28px;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 740px) {
+  .ab2:has(.tl__intro) {
+    --ab2-top: 98px;
+  }
+  .tl__statement {
+    font-size: min(calc(var(--intro-w) / 14.7), 10.5svh);
+  }
+  .tl__intro .tl__lede {
+    margin-top: 26px;
+  }
+  .tl__intro .ab2__portraits {
+    margin-top: 22px;
+  }
+}
+
+/* Short phones: keep the headline off the nav's bottom line. */
+@media (max-width: 760px) and (max-height: 700px) {
+  .ab2:has(.tl__intro) {
+    --ab2-top: 110px;
+    padding-top: var(--ab2-top);
   }
 }
