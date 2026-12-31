@@ -167,7 +167,7 @@ export default function CommitSticker() {
 
         <span className="commit-sticker__logo">
           <img
-            src="/icons/commit.png"
+            src="/icons/commit-2026.webp"
             alt=""
             width="80"
             height="80"
