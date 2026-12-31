@@ -124,7 +124,7 @@ const STATIC_CHUNKS = [
     answer:
       'I’m Yahaya Muhammad, a product designer who engineers. I design digital products and then build a good part of them, which means I can take an idea from the first sketch through to something running in a browser. ' +
       unlink(
-        'I’ve designed products across education, healthcare, fintech, retail, and enterprise, taking ideas from research to production. Education is the thread I keep coming back to, from YodaBox’s learning products for kids to the learning app I design today. I also lead and mentor designers at Friends of Figma Kano.',
+        'I’ve designed products across education, healthcare, fintech, retail, and enterprise, taking ideas from research to production. I also lead and mentor designers at Friends of Figma Kano.',
       ) +
       ' Right now I’m designing at Kutuby.',
     suggestions: [
