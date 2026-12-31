@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import './Clock.css'
 
-// Kaduna shares Africa/Lagos (WAT, UTC+1).
-const TIME_ZONE = 'Africa/Lagos'
-const ZONE_LABEL = 'GMT+1'
+// Doha is Asia/Qatar (AST, UTC+3).
+const TIME_ZONE = 'Asia/Qatar'
+const ZONE_LABEL = 'GMT+3'
 
 const formatter = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit',
@@ -22,7 +22,7 @@ export default function Clock() {
   }, [])
 
   return (
-    <div className="clock" aria-label="Kaduna time (GMT+1)">
+    <div className="clock" aria-label="Doha time (GMT+3)">
       <span className="clock__dot" />
       <span className="clock__time">{formatter.format(now)}</span>
       <span className="clock__zone">{ZONE_LABEL}</span>

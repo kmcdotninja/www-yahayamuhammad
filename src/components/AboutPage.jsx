@@ -15,7 +15,7 @@ export default function AboutPage() {
 
       <main className="about">
         <h1 className="sr-only">
-          About Yahaya Muhammad — Product Designer & Engineer based in Nigeria
+          About Yahaya Muhammad — Product Designer & Engineer based in Doha, Qatar
         </h1>
         <ScrollReveal />
       </main>

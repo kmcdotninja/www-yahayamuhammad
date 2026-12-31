@@ -20,16 +20,16 @@ all the way into production code.* That hybrid is the differentiator; a plain
 | | |
 |---|---|
 | **Primary term** | product design engineer |
-| **Secondary** | design engineer · product design engineer Nigeria · design to code · Figma to code |
+| **Secondary** | design engineer · product design engineer Doha · design to code · Figma to code |
 | **Brand** | Yahaya Muhammad · kmcdotninja |
 | **Pitch line** | Designs, builds and ships products from canvas to code |
-| **Location** | Kaduna, Nigeria |
+| **Location** | Doha, Qatar |
 | **Deliberately dropped** | "UX Designer" as a *job title* (still kept in `knowsAbout` as a skill) |
 
 **Canonical copy** — keep these identical wherever they appear:
 
 - **Title (home):** `Product Design Engineer — Yahaya Muhammad`
-- **Description (home):** `Product design engineer who designs, builds and ships products from canvas to code. Based in Nigeria — case studies across edtech, fintech and developer tools.`
+- **Description (home):** `Product design engineer who designs, builds and ships products from canvas to code. Based in Doha, Qatar — case studies across edtech, fintech and developer tools.`
 
 Case-study domains are **edtech (Kutuby), fintech (Groq), developer tools
 (Waffle)**, plus one side project: **Kiko** (edtech, designed and built solo). Don't claim healthcare in descriptions — no public case study

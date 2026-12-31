@@ -851,11 +851,11 @@ export default function AboutTimelinePage() {
         <section className="ab2__portraits" data-reveal data-reveal-start="top 99%">
           <figure className="ab2__portrait">
             <Picture
-              src="/images/headshot.webp"
+              src="/images/headshot-2026.webp"
               alt="Yahaya Muhammad"
               className="ab2__portrait-img"
               width={1100}
-              height={1956}
+              height={1375}
               loading="eager"
               decoding="async"
               draggable={false}
@@ -864,14 +864,16 @@ export default function AboutTimelinePage() {
           </figure>
           <figure className="ab2__portrait">
             <Picture
-              src="/about/ai-build.webp"
-              alt="A working session on screen at the desk"
+              src="/images/portrait-laughing.webp"
+              alt="Yahaya Muhammad laughing, one hand on his head"
               className="ab2__portrait-img"
+              width={1100}
+              height={1375}
               loading="eager"
               decoding="async"
               draggable={false}
             />
-            <figcaption className="ab2__portrait-cap">At the desk</figcaption>
+            <figcaption className="ab2__portrait-cap">Also me</figcaption>
           </figure>
         </section>
 
